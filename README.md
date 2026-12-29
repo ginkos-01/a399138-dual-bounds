@@ -1,5 +1,7 @@
 # OEIS A399138 — Dual-Bounded Zero-Trust Release (`n = 6..16` Lower Bounds, `n = 8..12` Exact Planar-Layer Upper Bounds)
 
+[![Zero-Trust Verification](https://github.com/ginkos-01/a399138-dual-bounds/actions/workflows/verify.yml/badge.svg)](https://github.com/ginkos-01/a399138-dual-bounds/actions/workflows/verify.yml)
+
 **Author:** KWOK Chun (郭鎮, Ginkos)
 
 ## Problem Definition

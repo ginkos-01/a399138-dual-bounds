@@ -1,0 +1,65 @@
+name: Zero-Trust Verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-exact-integer:
+    name: SHA-256, Python & C++20 Exact-Integer Verifiers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify SHA-256 manifest
+        run: sha256sum -c SHA256SUMS.txt
+
+      - name: Verify lower-bound witnesses (n = 6..16, 14.2M triples)
+        run: python3 verify_all.py
+
+      - name: Verify 2D layer sets, 2^n exclusions, completeness certs & sharpness witnesses
+        run: python3 verify_upper_bounds.py
+
+      - name: Independently re-verify all 73 forbidden patterns (C++20, no D4 symmetry)
+        run: |
+          g++ -O3 -std=c++20 -fopenmp verify_ub_patterns.cpp -o /tmp/verify_ub_patterns
+          /tmp/verify_ub_patterns ./upper_bounds
+
+  verify-lean4:
+    name: Lean 4.37.1 Formalization & Axiom Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan (Lean version manager)
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Lean 4 project and audit axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd lean && lake build) 2>&1 | tee /tmp/lean_audit.log
+          echo "=== Verifying zero sorryAx and pure standard axioms ==="
+          ! grep -q "sorryAx" /tmp/lean_audit.log
+          python3 - <<'EOF'
+          import pathlib, re
+          for p in sorted(pathlib.Path("lean/A399138").glob("*.lean")):
+              src = p.read_text(encoding="utf-8")
+              src = re.sub(r"/-.*?-/", "", src, flags=re.S)
+              src = re.sub(r"--.*", "", src)
+              if re.search(r"\bsorry\b", src):
+                  raise SystemExit(f"Found non-comment sorry in {p}")
+          print("No non-comment sorry found in lean/A399138/*.lean")
+          EOF
+          log=/tmp/lean_audit.log
+          for thm in \
+            lemma1_upper_bound \
+            lemma2_collinear_iff_ratio \
+            lemma2_affine_image_forbidden \
+            ub_n8 ub_n9 ub_n10 ub_n11 ub_n12; do
+            grep -q "'A399138.${thm}' depends on axioms: \[propext, Classical.choice, Quot.sound\]" "$log"
+          done
+          echo "All core and subset-covering theorems use pure standard axioms only."
