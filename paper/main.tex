@@ -1,0 +1,459 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Fmax}{F_{\max}}
+\newcommand{\stab}{\operatorname{Stab}}
+
+\title{\textbf{Tightened Upper Bounds and Frontier Lower Bounds\\
+for the 3D No-Three-in-Line Problem (OEIS \texttt{A399138})}}
+
+\author{KWOK Chun\\
+\small Ginkos}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $a(n)$ (\textsc{OEIS} \texttt{A399138}) denote the maximum cardinality of a subset
+$S \subseteq \{0,\dots,n-1\}^3$ containing no three collinear points in $\R^3$.
+We generalize the planar-layer exclusion method of Usta~\cite{usta2026} from equidistant
+arithmetic progressions to \emph{arbitrary height subsets} $H \subseteq \{0,\dots,n-1\}$,
+determining the exact maximum number $\Fmax(n)$ of full ($2n$-point) parallel planar layers
+that can coexist simultaneously for every $n \in \{8,9,10,11,12\}$. This yields the certified
+upper bounds
+\[
+a(8) \le 124, \qquad a(9) \le 157, \qquad a(10) \le 195, \qquad a(11) \le 236, \qquad a(12) \le 281,
+\]
+strictly improving the previously published bounds $a(9) \le 158$, $a(10) \le 198$, and
+$a(11) \le 239$, and establishing the first nontrivial upper bound for $n=12$ (seven below
+the elementary bound $2n^2 = 288$). On the constructive side, symmetry-stratified CP-SAT
+and residual large-neighborhood searches yield verified frontier lower-bound witnesses proving
+\[
+a(12) \ge 192, \qquad a(13) \ge 212, \qquad a(14) \ge 244, \qquad a(15) \ge 268, \qquad a(16) \ge 296.
+\]
+Every numerical claim is backed by a zero-trust, exact-integer verification archive (zero
+floating-point operations) combining Kissat~4.0.5 SAT UNSAT proofs, an independent
+column-axis C++20 enumerator, symmetry-free forbidden-pattern re-verification, standalone
+Python verifiers checking $14{,}211{,}004$ triples across $n=6,\dots,16$, and a
+zero-dependency \textsc{Lean}~4.37.1 formalization (no Mathlib, zero \texttt{sorry}) with
+an explicit \texttt{\#print axioms} audit.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 05B30, 52C10, 05-04, 68V15.\\
+\textbf{Keywords:} no-three-in-line problem, three-dimensional integer grids, \textsc{OEIS} \texttt{A399138}, planar-layer exclusion, SAT certification, \textsc{Lean}~4 formalization.
+
+\medskip
+\noindent\textbf{Companion Archive:} \texttt{a399138\_dual\_bounds\_release.tar.gz} (\textsc{SHA-256}-manifested, 41 files)\\
+\noindent\textbf{Repository:} \href{https://github.com/ginkos-01/a399138-dual-bounds}{\texttt{https://github.com/ginkos-01/a399138-dual-bounds}} (Release \texttt{v1.0.0})
+
+\section{Introduction and Prior Art}
+
+The three-dimensional no-three-in-line problem asks for the maximum size $a(n)$
+(\textsc{OEIS} \texttt{A399138}~\cite{oeis}) of a point set $S \subseteq \{0,\dots,n-1\}^3$
+such that no three distinct points $p_1, p_2, p_3 \in S$ are collinear in $\R^3$.
+Equivalently, in exact integer arithmetic,
+\[
+(p_2 - p_1) \times (p_3 - p_1) \neq (0,0,0)
+\]
+for all distinct triples $p_1, p_2, p_3 \in S$.
+
+P\'or and Wood~\cite{porwood2007} showed that $a(n) = \Theta(n^2)$; the elementary upper
+bound $a(n) \le 2n^2$ follows because each of the $n^2$ axis-parallel grid lines carries at
+most two points. Kudriashov~\cite{kudriashov2026} determined the exact values
+\[
+a(1),\dots,a(6) = 1, 8, 16, 28, 40, 64
+\]
+and gave constructive lower bounds $a(7) \ge 73$, $a(8) \ge 94$, $a(9) \ge 116$,
+$a(10) \ge 138$, and $a(11) \ge 164$. Subsequent December~2026 results established:
+\begin{itemize}
+\item \textbf{Lower bounds:} $a(7) \ge 74$ (Zhuang, cited in \textsc{OEIS} \texttt{A399138})
+  and $a(9) \ge 117$ (Usta~\cite{usta2026}, Dec~17, 2026).
+\item \textbf{Upper bounds:} $a(7) \le 80$~\cite{n7ub2026} (Dec~21/27, 2026; improving $90$
+  by Kudriashov~\cite{kudriashov2026} and $97$ by Withers); and $a(9) \le 158$, $a(10) \le 198$,
+  $a(11) \le 239$ by Usta~\cite{usta2026}, obtained by ruling out equidistant $3$- or $4$-term
+  arithmetic progressions of full ($2n$-point) planar layers.
+\end{itemize}
+Prior to this work, neither nontrivial upper bounds nor published lower-bound witnesses were
+available for $n \ge 12$, and the published bounds at $n = 9, 10, 11$ did not exploit
+non-equidistant forbidden height configurations. Note also that Nishida~\cite{nishida2026}
+independently studied computer-verified point sets in $\{0,\dots,6\}^3$ with no three collinear.
+
+\section{Generalized Non-Equidistant Planar-Layer Exclusion}
+
+\begin{definition}
+For $n \ge 1$, let $L(n)$ be the set of all $2n$-point subsets of $\{0,\dots,n-1\}^2$ with no
+three collinear points. Its cardinality is $|L(n)| = \textsc{A000755}(n)$ and its count of
+dihedral $D_4$ equivalence classes is $\textsc{A000769}(n)$~\cite{oeis}. Let $\Fmax(n)$ be
+the largest integer $k$ for which there exist heights $0 \le z_0 < z_1 < \dots < z_{k-1} \le n-1$
+and planar layers $S_0, S_1, \dots, S_{k-1} \in L(n)$ such that
+\[
+\bigcup_{i=0}^{k-1} (S_i \times \{z_i\}) \subseteq \{0,\dots,n-1\}^3
+\]
+contains no three collinear points in $\R^3$.
+\end{definition}
+
+\begin{lemma}[Layer-Count Upper Bound]\label{lem:ub}
+For every integer $n \ge 1$ and any $F \ge \Fmax(n)$,
+\[
+a(n) \le 2n^2 - (n - F).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $S \subseteq \{0,\dots,n-1\}^3$ have no three collinear points. For each height
+$z \in \{0,\dots,n-1\}$ and row $x \in \{0,\dots,n-1\}$, the line $\{(x, y, z) : y \in \Z\}$
+contains at most two points of $S$, so the horizontal slice $S_z = S \cap (\Z^2 \times \{z\})$
+satisfies $|S_z| \le 2n$. By definition of $\Fmax(n)$, at most $F$ slices attain equality
+$|S_z| = 2n$; every one of the remaining at least $n - F$ slices satisfies $|S_z| \le 2n - 1$.
+Summing over all $n$ heights gives
+\[
+|S| = \sum_{z=0}^{n-1} |S_z| \le 2n F + (2n - 1)(n - F) = 2n^2 - (n - F). \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Affine Invariance of Forbidden Height Patterns]\label{lem:affine}
+Let $p_0, p_1, p_2 \in \Z^2$ and let $z_0 < z_1 < z_2$ be integers. Put
+$g = \gcd(z_1 - z_0, z_2 - z_1)$, $a = (z_1 - z_0)/g$, and $b = (z_2 - z_1)/g$.
+Then $(p_0, z_0)$, $(p_1, z_1)$, and $(p_2, z_2)$ are collinear in $\R^3$ if and only if
+\begin{equation}\label{eq:ratio}
+(a + b)\, p_1 = b\, p_0 + a\, p_2.
+\end{equation}
+Condition~\eqref{eq:ratio} is invariant under all affine maps $z \mapsto t + c z$ with
+$t \in \Z$, $c \in \Z_{\ge 1}$, and under reflections $z \mapsto t - c z$ (which swap
+$a \leftrightarrow b$ and reverse $(p_0, p_2)$). Consequently, if a normalized pattern
+$P = (0, h_1, \dots, h_{m-1})$ with $0 < h_1 < \dots < h_{m-1}$ and
+$\gcd(h_1,\dots,h_{m-1}) = 1$ admits no valid layer assignment in $L(n)$, then no height
+subset $H \subseteq \{0,\dots,n-1\}$ containing any image $t + cP$ or $t + c(h_{m-1} - P)$
+($c \ge 1$) can simultaneously support $|H|$ full layers in $L(n)$.
+\end{lemma}
+
+\begin{proof}
+Because $z_1 - z_0 = ga > 0$ and $z_2 - z_0 = g(a+b) > 0$, the vectors
+$v_1 = (p_1 - p_0, ga)$ and $v_2 = (p_2 - p_0, g(a+b))$ are linearly dependent if and only if
+$(a+b)(p_1 - p_0) = a(p_2 - p_0)$, which rearranges to $(a+b)p_1 = b p_0 + a p_2$.
+In particular, vertical collinearity $p_0 = p_1 = p_2$ is captured whenever $p_0 = p_2$.
+Scaling differences by $c \ge 1$ multiplies $\gcd$ by $c$, leaving the reduced pair $(a,b)$
+unchanged; translation leaves differences unchanged; and reflection $z \mapsto t - cz$
+maps $(z_0, z_1, z_2)$ to $(t-cz_2 < t-cz_1 < t-cz_0)$ with reduced ratio $(b,a)$, turning
+$(a+b)p_1 = bp_0 + ap_2$ into $(b+a)p_1 = ap_2 + bp_0$, the identical constraint.
+\end{proof}
+
+\begin{theorem}[Exact $\Fmax(n)$ and Certified Upper Bounds for $n = 8,\dots,12$]\label{thm:ub}
+For $n \in \{8,9,10,11,12\}$, the exact maximum numbers of simultaneously realizable full
+$2n$-point planar layers and the resulting upper bounds on $a(n)$ are given in
+Table~\ref{tab:ub}. Specifically,
+\[
+a(8) \le 124, \qquad a(9) \le 157, \qquad a(10) \le 195, \qquad a(11) \le 236, \qquad a(12) \le 281.
+\]
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact planar-layer counts $\Fmax(n)$ and certified upper bounds for $n = 8,\dots,12$.
+Columns $|t_{1:1}|$ and $|t_{1:2}|$ report total compatible ordered layer triples with reduced
+height ratios $1{:}1$ and $1{:}2$ (without $D_4$ reduction). Every value of $\Fmax(n)$ is
+exact, witnessed by a verified $\Fmax(n)$-layer 3D configuration at the listed heights.}
+\label{tab:ub}
+\small
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}rrrrrrrrlr@{}}
+\toprule
+$n$ & $|L(n)|$ & $D_4$ & $|t_{1:1}|$ & $|t_{1:2}|$ & $\Fmax(n)$ & $a(n)\le$ & Prior UB & Sharpness heights & Pats \\
+\midrule
+ 8 &   380 &  57 &  0 &   4{,}834 & \textbf{4} & \textbf{124} & --- ($2n^2{=}128$) & $[0,1,3,4]$       &  1 \\
+ 9 &   368 &  51 &  0 &   3{,}596 & \textbf{4} & \textbf{157} & 158~\cite{usta2026} & $[0,1,3,4]$       &  3 \\
+10 & 1{,}135 & 156 & 32 &  26{,}242 & \textbf{5} & \textbf{195} & 198~\cite{usta2026} & $[0,1,2,7,8]$     & 11 \\
+11 & 1{,}120 & 158 & 24 &  23{,}320 & \textbf{5} & \textbf{236} & 239~\cite{usta2026} & $[0,1,3,8,10]$    & 16 \\
+12 & 4{,}348 & 566 & 26 & 456{,}046 & \textbf{5} & \textbf{281} & --- ($2n^2{=}288$) & $[0,1,2,7,11]$    & 42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof outline (machine-verified)]
+For each $n \in \{8,\dots,12\}$:
+(i)~the layer universe $L(n)$ is exhaustively enumerated and certified complete
+(Section~\ref{sec:cert});
+(ii)~every normalized pattern $P$ in the minimized forbidden set listed in
+Appendix~\ref{app:pats} (73 patterns total; minimized from 1, 3, 11, 33, and 58 discovered
+patterns, respectively) admits zero compatible layer assignments in $L(n)$;
+(iii)~every subset $H \subseteq \{0,\dots,n-1\}$ of size $\Fmax(n)+1$ contains an affine or
+reflected copy of some forbidden pattern $P$, so $\Fmax(n)$ is an upper bound by
+Lemma~\ref{lem:affine}, yielding the stated bound on $a(n)$ by Lemma~\ref{lem:ub}; and
+(iv)~an explicit $\Fmax(n)$-layer witness of size $2n\Fmax(n)$ at the listed sharpness heights
+is verified to contain zero collinear triples, establishing exactness of $\Fmax(n)$.
+\end{proof}
+
+\begin{remark}[Why non-equidistant patterns beat progression bounds]
+At $n = 8$ and $n = 9$, no valid $1{:}1$ triple exists, so $(0,1,2)$ forbids all $3$-term
+arithmetic progressions. Because $r_3(9) = 5$ (attained by $\{0,1,3,7,8\}$ and $\{0,1,5,6,8\}$
+up to reflection), progression-only exclusion stops at $a(9) \le 158$~\cite{usta2026}.
+Adding just two non-equidistant patterns---$(0,1,3,7)$ and $(0,1,5,6,8)$---eliminates both
+$5$-element $3$-AP-free sets, dropping $\Fmax(9)$ from $5$ to $4$ and proving $a(9) \le 157$.
+At $n = 10, 11, 12$, the $3$-AP exclusion fails outright ($|t_{1:1}| = 32, 24, 26$), yet
+combining $(0,1,2,3)$ with compact non-equidistant $4$-, $5$-, and $6$-layer patterns lowers
+$\Fmax(n)$ to $5$, improving $a(10)$ and $a(11)$ by $3$ each over~\cite{usta2026} and beating
+$2n^2$ by $7$ at $n = 12$.
+\end{remark}
+
+\section{Verified Frontier Lower-Bound Witnesses (\texorpdfstring{$n = 6,\dots,16$}{n = 6..16})}
+
+To pair our upper bounds with constructive lower bounds, we systematically searched all $33$
+conjugacy classes of subgroups of the cube symmetry group $B_3$ (order $48$) using exact
+orbit-compressed CP-SAT (\texttt{sym\_cpsat\_3d.py}), followed by orbit-space and
+unrestricted residual CP-SAT large-neighborhood search (\texttt{orbit\_lns\_3d.py},
+\texttt{cpsat\_lns\_3d.py}). The densest configurations found for $n \ge 9$ concentrate in
+two symmetry strata: \texttt{class=27} ($|\stab(S)| = 12$) and \texttt{class=30}
+($|\stab(S)| = 24$). Table~\ref{tab:lb} summarizes all $11$ canonical witnesses included in
+the release archive.
+
+\begin{table}[htbp]
+\centering
+\caption{Verified lower-bound witnesses in \texttt{witnesses/a399138\_n\{6..16\}.json}.
+Total triples exhaustively checked via exact 3D integer cross products: $14{,}211{,}004$
+($0$ collinear).}
+\label{tab:lb}
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}rrrrrll@{}}
+\toprule
+$n$ & $M$ & $M/n^2$ & $|\stab|$ & Triples & Status (Dec 2026) & Axis profile ($x{=}y{=}z$ if sym.) \\
+\midrule
+ 6 & \textbf{64}  & 1.778 & 24 &     41{,}664 & Optimum ($a(6){=}64$) & $[12,10,10,10,10,12]$ \\
+ 7 & \textbf{73}  & 1.490 &  6 &     62{,}196 & 1 below 74 (Zhuang)   & $[13,12,9,10,9,10,10]$ \\
+ 8 & \textbf{94}  & 1.469 &  1 &    134{,}044 & Tie~\cite{kudriashov2026} (asym.) & $z{=}[12,13,12,11,9,12,13,12]^*$ \\
+ 9 & \textbf{116} & 1.432 & 12 &    253{,}460 & 1 below 117~\cite{usta2026} & $[14,14,12,14,8,14,12,14,14]$ \\
+10 & \textbf{138} & 1.380 & 12 &    428{,}536 & Tie~\cite{kudriashov2026} & $[17,16,15,11,10,10,11,15,16,17]$ \\
+11 & \textbf{164} & 1.355 & 12 &    721{,}764 & Tie~\cite{kudriashov2026} & $[18,19,16,12,11,12,11,12,16,19,18]$ \\
+\midrule
+12 & \textbf{192} & 1.333 & 12 & 1{,}161{,}280 & \textbf{New frontier} & $[19,20,14,15,13,15,15,13,15,14,20,19]$ \\
+13 & \textbf{212} & 1.254 & 24 & 1{,}565{,}620 & \textbf{New frontier} & $[18,20,16,16,16,18,4,18,16,16,16,20,18]$ \\
+14 & \textbf{244} & 1.245 & 24 & 2{,}391{,}444 & \textbf{New frontier} & $[22,20,26,12,18,18,6,6,18,18,12,26,20,22]$ \\
+15 & \textbf{268} & 1.191 & 24 & 3{,}172{,}316 & \textbf{New frontier} & $[26,20,24,22,10,14,14,8,14,14,10,22,24,20,26]$ \\
+16 & \textbf{296} & 1.156 & 24 & 4{,}278{,}680 & \textbf{New frontier} & $[22,24,14,22,18,14,16,18,18,16,14,18,22,14,24,22]$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize $^*$Asymmetric witness ($n=8$): $x=[12,13,11,9,11,12,14,12]$, $y=[14,12,12,10,8,12,14,12]$, $z=[12,13,12,11,9,12,13,12]$.
+\end{table}
+
+\section{Zero-Trust Verification Chain and Lean~4.37.1 Formalization}\label{sec:cert}
+
+No mathematical claim in this paper requires trusting any heuristic solver, AI output, or
+symmetry-reduction shortcut. Every claim is certified through independent, exact-integer
+links and a zero-dependency Lean~4 formalization:
+
+\begin{enumerate}
+\item \textbf{Completeness of planar layer sets $L(n)$ (\texttt{upper\_bounds/completeness\_cert.json}).}
+  Every listed layer passes exhaustive 2D integer cross-product checks over all $\binom{2n}{3}$
+  triples and exact $D_4$ orbit counting in \texttt{verify\_upper\_bounds.py}. Completeness is
+  independently certified by:
+  \begin{itemize}
+  \item \emph{Kissat~4.0.5 SAT UNSAT proofs ($n = 8, 9, 10$):} blocking all members of $L(n)$
+    in the exact CNF encoding of $2n$-point 2D NTIL configurations yields \textsc{UNSAT},
+    while unblocked positive controls return valid members of $L(n)$.
+    Specifically: $n=8$ ($192$ vars, $1{,}736$ clauses, $1$ shot, $2.611\,\text{s}$),
+    $n=9$ ($243$ vars, $2{,}955$ clauses, $1$ shot, $26.067\,\text{s}$), and
+    $n=10$ ($300$ vars, $4{,}748$ clauses, $45$-shard row-$0$ partition, $184.461\,\text{s}$).
+  \item \emph{Independent column-axis C++20 enumeration ($n = 11, 12$):}
+    \texttt{indep\_enum\_col\_2d.cpp} (dynamic integer cross products, no precomputed line-mask
+    table) reproduces exact $1$-to-$1$ set equality with $L(11)$ ($1{,}120$ layers, $158$
+    $D_4$ orbits, $33.233\,\text{s}$) and $L(12)$ ($4{,}348$ layers, $566$ $D_4$ orbits,
+    $314.973\,\text{s}$), matching OEIS~\texttt{A000755} and \texttt{A000769}.
+  \end{itemize}
+
+\item \textbf{Symmetry-free forbidden-pattern re-verification.}
+  Standalone \texttt{verify\_ub\_patterns.cpp} (no code shared with the search engine and
+  \emph{zero $D_4$ symmetry reduction}) independently confirms zero compatible layer
+  assignments for all $73/73$ minimal forbidden patterns across $n=8,\dots,12$
+  ($0.05\,\text{s}$, $0.06\,\text{s}$, $0.90\,\text{s}$, $1.26\,\text{s}$, and
+  $60.66\,\text{s}$, respectively). For $n=8,9$, \texttt{verify\_upper\_bounds.py} also
+  re-proves every pattern directly in pure Python.
+
+\item \textbf{Exhaustive subset exclusion, witness checks, and negative tests.}
+  Enumerating all $2^n$ height subsets of $\{0,\dots,n-1\}$, \texttt{verify\_upper\_bounds.py}
+  confirms no subset of size $>\Fmax(n)$ avoids Appendix~\ref{app:pats}, validates all five
+  sharpness witnesses in 3D, and verifies negative controls (corrupted sharpness witnesses are
+  rejected; sharpness height sets are not falsely excluded). \texttt{verify\_all.py} (Python~3
+  stdlib only) checks all $11$ lower-bound witnesses via both $O(k^2)$ canonical integer
+  direction buckets and exhaustive $O(k^3)$ cross products ($14{,}211{,}004$ triples, $0$
+  collinear), plus a negative test inserting $[0,0,0]$ into the optimum $n=6$ set ($6$
+  collinear triples detected).
+
+\item \textbf{Zero-dependency Lean~4.37.1 formalization (\texttt{lean/}).}
+  To rule out subtle algebraic, indexing, or boundary errors in the reduction from forbidden
+  patterns to cube upper bounds, the archive includes a self-contained Lean~4.37.1
+  (\texttt{leanprover/lean4:v4.37.1}, zero Mathlib, zero \texttt{sorry}, zero \texttt{sorryAx})
+  formalization audited explicitly by \texttt{A399138/Audit.lean}. Table~\ref{tab:lean}
+  records the exact \texttt{\#print axioms} output.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Lean~4.37.1 axiom audit from \texttt{lean/A399138/Audit.lean}
+(\texttt{lake build}, 15/15 jobs, $0$ errors, $0$ warnings, $0$ \texttt{sorryAx}).}
+\label{tab:lean}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{3.05cm}
+  >{\raggedright\arraybackslash}p{5.00cm}
+  >{\raggedright\arraybackslash}p{4.55cm}
+  >{\raggedright\arraybackslash}p{2.95cm}@{}}
+\toprule
+Module & Key Theorems & Axioms Used & External Assumption \\
+\midrule
+\texttt{Defs.lean}
+  & \texttt{lemma1\_upper\_bound},\newline
+    \texttt{lemma2\_collinear\_iff\_ratio},\newline
+    \texttt{lemma2\_affine\_image\_forbidden},\newline
+    \texttt{noThreeInLine\_of\_checks}
+  & Pure standard axioms only:\newline
+    \texttt{[propext, Classical.choice,}\newline
+    \texttt{Quot.sound]}
+  & None \\
+\addlinespace[4pt]
+\texttt{SubsetCover.lean}
+  & \texttt{ub\_n8} ($\le 124$), \texttt{ub\_n9} ($\le 157$),\newline
+    \texttt{ub\_n10} ($\le 195$), \texttt{ub\_n11} ($\le 236$),\newline
+    \texttt{ub\_n12} ($\le 281$)
+  & Pure standard axioms only\newline
+    (kernel \texttt{decide}; no \texttt{native\_decide})
+  & Forbidden pattern list \texttt{pats\{n\}} \\
+\addlinespace[4pt]
+\texttt{PatternsN8N9.lean}
+  & \texttt{a8\_le\_124\_from\_L8},\newline
+    \texttt{a9\_le\_157\_from\_L9},\newline
+    \texttt{existsPat0134\_n9\_pos\_control}
+  & Standard axioms +\newline
+    \texttt{.\_native.native\_decide.ax\_*}\newline
+    (\texttt{Mask128} soundness: pure standard)
+  & \texttt{CompleteFullLayers} for $L(8), L(9)$\newline
+    (Kissat \textsc{UNSAT}) \\
+\addlinespace[4pt]
+\texttt{Witnesses.lean}
+  & \texttt{witness6..16\_len/\_valid},\newline
+    \texttt{sharp8..12\_len/\_valid}
+  & \texttt{\_len}: kernel \texttt{decide};\newline
+    \texttt{\_valid}: standard +\newline
+    \texttt{.\_native.native\_decide.ax\_*}
+  & None \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Provenance and Reproducibility}
+
+Following the transparency norms of recent OEIS~\texttt{A399138}
+preprints~\cite{kudriashov2026,usta2026}, we explicitly disclose AI assistance: the human
+contributor selected the problem direction, mandated zero-floating-point arithmetic,
+independent verification, and formalization standards, and approved publication choices;
+an AI coding agent (Antigravity / Gemini) surveyed published December~2026 bounds, implemented
+the search, exclusion, verification, and Lean~4 modules, executed the computations,
+and drafted this manuscript. No result relies on trusting AI outputs: every bound reduces
+to the standalone checks below, executable from the unpacked archive root:
+\begin{verbatim}
+sha256sum -c SHA256SUMS.txt
+python3 verify_all.py
+python3 verify_upper_bounds.py
+g++ -O3 -std=c++20 -fopenmp verify_ub_patterns.cpp -o /tmp/verify_ub_patterns
+/tmp/verify_ub_patterns ./upper_bounds
+(cd lean && lake build)
+\end{verbatim}
+Optional independent re-enumeration of $L(11)$ and $L(12)$ is provided via
+\texttt{indep\_enum\_col\_2d.cpp}.
+
+\appendix
+\section{Complete List of Minimal Forbidden Patterns (\texorpdfstring{$n = 8,\dots,12$}{n = 8..12})}\label{app:pats}
+
+{\raggedright
+All $73$ normalized patterns below are reproduced verbatim from
+\texttt{upper\_bounds/ub\_report\_n\{8..12\}.json}. Each excludes all its translated,
+positively scaled, and reflected copies by Lemma~\ref{lem:affine}.
+
+\smallskip
+\noindent\textbf{$n = 8$ (1 pattern; $\Fmax(8) = 4$, $a(8) \le 124$):}\\
+{\small $(0,1,2)$.}
+
+\smallskip
+\noindent\textbf{$n = 9$ (3 patterns; $\Fmax(9) = 4$, $a(9) \le 157$):}\\
+{\small $(0,1,2)$, $(0,1,3,7)$, $(0,1,5,6,8)$.}
+
+\smallskip
+\noindent\textbf{$n = 10$ (11 patterns; $\Fmax(10) = 5$, $a(10) \le 195$):}\\
+{\small $(0,1,2,3)$, $(0,1,2,4)$, $(0,1,2,5)$, $(0,1,3,5)$, $(0,1,2,6)$, $(0,1,3,6)$,
+$(0,1,2,7,8,9)$, $(0,1,3,4,7,8)$, $(0,1,3,4,7,9)$, $(0,1,3,4,8,9)$, $(0,1,4,5,8,9)$.}
+
+\smallskip
+\noindent\textbf{$n = 11$ (16 patterns; $\Fmax(11) = 5$, $a(11) \le 236$):}\\
+{\small $(0,1,2,3)$, $(0,1,2,4)$, $(0,1,2,5)$, $(0,1,3,5)$, $(0,1,3,6)$, $(0,2,3,6)$,
+$(0,1,4,5,8,9)$, $(0,1,4,5,9,10)$, $(0,1,4,6,9,10)$, $(0,2,3,7,8,10)$, $(0,1,2,7,8)$,
+$(0,1,2,7,9)$, $(0,1,2,8,9)$, $(0,1,3,4,9)$, $(0,1,3,7,8)$, $(0,1,3,7,9)$.}
+
+\smallskip
+\noindent\textbf{$n = 12$ (42 patterns; $\Fmax(12) = 5$, $a(12) \le 281$):}\\
+{\small $(0,1,2,3)$, $(0,1,2,4)$, $(0,1,3,5)$, $(0,1,2,6)$, $(0,1,3,6)$, $(0,1,4,7)$,
+$(0,1,2,8,9,10)$, $(0,1,2,8,9,11)$, $(0,1,2,8,10,11)$, $(0,1,2,9,10,11)$,
+$(0,1,3,4,8,9)$, $(0,1,3,4,8,11)$, $(0,1,3,4,9,10)$, $(0,1,3,4,9,11)$,
+$(0,1,3,4,10,11)$, $(0,1,3,7,8,10)$, $(0,1,3,7,9,10)$, $(0,1,3,8,9,11)$,
+$(0,1,3,8,10,11)$, $(0,1,4,5,8,9)$, $(0,1,4,5,9,10)$, $(0,1,4,5,10,11)$,
+$(0,1,4,6,9,10)$, $(0,1,4,6,9,11)$, $(0,1,4,6,10,11)$, $(0,1,4,8,9,11)$,
+$(0,1,5,6,10,11)$, $(0,1,5,7,8,10)$, $(0,2,3,6)$, $(0,1,6,8,9,11)$,
+$(0,2,3,5,9,11)$, $(0,2,3,7,8,10)$, $(0,2,3,7,8,11)$, $(0,2,3,8,9,11)$,
+$(0,2,4,7,9,11)$, $(0,2,5,6,9,11)$, $(0,3,4,7,8,11)$, $(0,1,2,5,7)$,
+$(0,1,2,5,10)$, $(0,1,2,7,8)$, $(0,1,2,7,9)$, $(0,1,2,7,10)$.}
+\par}
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequences
+\href{https://oeis.org/A399138}{\texttt{A399138}},
+\href{https://oeis.org/A000755}{\texttt{A000755}}, and
+\href{https://oeis.org/A000769}{\texttt{A000769}}.
+
+\bibitem{porwood2007}
+A.~P\'or and D.~R.~Wood, \emph{No-three-in-line-in-3D}, Algorithmica \textbf{47} (2007),
+481--488.
+
+\bibitem{kudriashov2026}
+A.~Kudriashov, \emph{Certified computations on no-three-in-line problems: exact values and
+witnesses in the cube, and the Guy--Kelly count in the plane}, \texttt{arXiv:2609.25133} (2026).
+
+\bibitem{nishida2026}
+N.~Nishida, \emph{Computer-verified results on the binary rank of Kronecker powers and on
+point sets with no three collinear in the $7 \times 7 \times 7$ grid},
+\texttt{arXiv:2612.00585} (2026).
+
+\bibitem{usta2026}
+U.~K.~Usta, \emph{Improved bounds for the no-three-in-line problem in three-dimensional grids},
+\texttt{hexagon:2612.03406v1} (Dec~17, 2026).
+
+\bibitem{n7ub2026}
+\emph{At most 80 points in a $7 \times 7 \times 7$ grid with no three in line},
+\texttt{hexagon:2612.09183v1} (Dec~21/27, 2026).
+\end{thebibliography}
+
+\end{document}

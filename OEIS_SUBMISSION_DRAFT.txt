@@ -1,0 +1,31 @@
+=== OEIS A399138 Contribution Draft (ready to paste after uploading archive) ===
+
+Target sequence: https://oeis.org/A399138
+Definition: a(n) = maximum number of points in an n X n X n grid with no three collinear.
+
+--- Suggested COMMENTS ---
+
+Lower bounds for larger cubes (verified by exact integer cross products over all C(M,3) triples; witness files linked below):
+a(12) >= 192 (stabilizer order 12), a(13) >= 212 (order 24), a(14) >= 244 (order 24), a(15) >= 268 (order 24), a(16) >= 296 (order 24). - KWOK Chun, Dec 2026
+
+Certified upper bounds via exact generalized (non-equidistant) full-layer exclusion over all 2n-point 2D layers (A000755):
+Let F_max(n) be the maximum number of full (2n-point) parallel layers that can coexist in [n]^3 with no three collinear. Exhaustive exclusion across all height subsets H in {0..n-1} (with sharpness witnesses confirming exactness) gives:
+F_max(8) = 4 => a(8) <= 124;
+F_max(9) = 4 => a(9) <= 157 (improving 158 from Usta, hexagon:2612.03406v1);
+F_max(10) = 5 => a(10) <= 195 (improving 198 from Usta);
+F_max(11) = 5 => a(11) <= 236 (improving 239 from Usta);
+F_max(12) = 5 => a(12) <= 281. - KWOK Chun, Dec 2026
+
+--- Suggested LINKS ---
+
+KWOK Chun (Ginkos), Verified lower-bound witnesses (a(12)..a(16)), certified upper bounds (a(8)<=124, a(9)<=157, a(10)<=195, a(11)<=236, a(12)<=281), Lean 4 formalization, and zero-dependency exact integer verifiers, https://github.com/ginkos-01/a399138-dual-bounds/releases/tag/v1.0.0, 2026.
+
+--- Notes to OEIS Editor (Submission Comments Box) ---
+
+All results are independently machine-checkable with zero floating-point arithmetic and zero trust in search heuristics:
+1. Witnesses n=6..16 (14,211,004 triples total, 0 collinear) pass standalone stdlib Python verifier verify_all.py (includes negative test).
+2. Full 2D layer sets L(n) match OEIS A000755/A000769 exactly and are certified complete by Kissat 4.0.5 SAT UNSAT blocking-clause runs (n=8,9,10) and an independent column-axis exhaustive C++20 enumerator (n=11,12, exact 1-to-1 set equality).
+3. All 73 minimized forbidden height patterns across n=8..12 are independently confirmed to have 0 valid layer assignments by verify_ub_patterns.cpp (no D_4 symmetry reduction), and verify_upper_bounds.py checks all 2^n height subsets plus exact sharpness witnesses.
+4. Zero-dependency Lean 4.37.1 formalization (lean/, no Mathlib, 0 sorry, audited in Audit.lean) proves Lemmas 1-2 and ub_n8..ub_n12 using pure standard axioms only, and proves end-to-end a8_le_124_from_L8 / a9_le_157_from_L9 plus witness6..16 / sharp8..12 checks (with native_decide disclosed transparently).
+
+AI/tool-use disclosure: Search/exclusion engines, Lean 4 formalization, verifiers, and documentation were developed with AI assistance (Antigravity / Gemini coding agent) under human direction; every mathematical claim relies solely on the standalone exact-integer verifiers, Lean 4 proofs, and certificates listed above. See PROVENANCE.md.
