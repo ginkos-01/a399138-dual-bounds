@@ -1,8 +1,9 @@
 # OEIS A399138 — Dual-Bounded Zero-Trust Release (`n = 6..16` Lower Bounds, `n = 8..12` Exact Planar-Layer Upper Bounds)
 
 [![Zero-Trust Verification](https://github.com/ginkos-01/a399138-dual-bounds/actions/workflows/verify.yml/badge.svg)](https://github.com/ginkos-01/a399138-dual-bounds/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25763835.svg)](https://doi.org/10.5281/zenodo.25763835)
 
-**Author:** KWOK Chun (郭鎮, Ginkos)
+**Author:** KWOK Chun (郭鎮, Ginkos) · **DOI:** https://doi.org/10.5281/zenodo.25763835
 
 ## Problem Definition
 **OEIS A399138**: $a(n)$ is the maximum size of a subset $S \subseteq \{0, \dots, n-1\}^3$ containing no three collinear points in $\mathbb{R}^3$ (equivalently, $(p_2 - p_1) \times (p_3 - p_1) \neq (0, 0, 0)$ in exact integer arithmetic for all distinct triples $p_1, p_2, p_3 \in S$).

@@ -5,11 +5,12 @@ authors:
   - family-names: "Kwok"
     given-names: "Chun"
     affiliation: "Ginkos"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-29"
+doi: "10.5281/zenodo.25763835"
 license: MIT
 repository-code: "https://github.com/ginkos-01/a399138-dual-bounds"
-url: "https://github.com/ginkos-01/a399138-dual-bounds/releases/tag/v1.0.0"
+url: "https://doi.org/10.5281/zenodo.25763835"
 keywords:
   - "OEIS A399138"
   - "no-three-in-line"
