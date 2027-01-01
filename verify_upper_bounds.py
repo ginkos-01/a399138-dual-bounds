@@ -255,6 +255,9 @@ def main() -> int:
             raise ValueError(f"n={n}: D4 orbit count mismatch")
 
         pats = rep["minimal_forbidden_patterns"]
+        for pat in pats:
+            if len(pat) < 3 or any(pat[i] >= pat[i + 1] for i in range(len(pat) - 1)):
+                raise ValueError(f"n={n}: pattern {pat} is not strictly increasing of length >= 3")
         surv = max_surviving_subset_size(n, pats)
         if surv != rep["certified_F_upper_bound"]:
             raise ValueError(
@@ -295,6 +298,14 @@ def main() -> int:
             hs = wit["heights"]
             if len(pts3) != len(hs) * 2 * n:
                 raise ValueError(f"n={n}: sharpness witness point count mismatch")
+            z_counts: dict[int, int] = {}
+            for _, _, z in pts3:
+                z_counts[z] = z_counts.get(z, 0) + 1
+            expected_z = {h: 2 * n for h in hs}
+            if z_counts != expected_z:
+                raise ValueError(
+                    f"n={n}: sharpness witness z-layer counts {z_counts} != expected {expected_z}"
+                )
             checked, bad = verify_3d_points(pts3, n)
             if bad != 0:
                 raise ValueError(f"n={n}: sharpness witness has {bad} collinear triples!")
@@ -320,7 +331,7 @@ def main() -> int:
 
     print("-" * 82)
     if not all_ok:
-        print("WARNING: one or more n values lack CERTIFIED Kissat completeness status.", file=sys.stderr)
+        print("WARNING: one or more n values lack CERTIFIED completeness certification status.", file=sys.stderr)
         return 1
     print("OVERALL: ALL UPPER-BOUND CHECKS, LAYER AUDITS, SHARPNESS WITNESSES & NEGATIVE TESTS PASS")
     return 0

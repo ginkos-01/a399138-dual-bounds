@@ -26,6 +26,13 @@ jobs:
           g++ -O3 -std=c++20 -fopenmp verify_ub_patterns.cpp -o /tmp/verify_ub_patterns
           /tmp/verify_ub_patterns ./upper_bounds
 
+      - name: Live independent column-axis 2D layer completeness check (n = 8, 9, 10)
+        run: |
+          g++ -O3 -std=c++20 -fopenmp indep_enum_col_2d.cpp -o /tmp/indep_enum_col_2d
+          /tmp/indep_enum_col_2d 8 ./upper_bounds/layers_n8.txt
+          /tmp/indep_enum_col_2d 9 ./upper_bounds/layers_n9.txt
+          /tmp/indep_enum_col_2d 10 ./upper_bounds/layers_n10.txt
+
   verify-lean4:
     name: Lean 4.37.1 Formalization & Axiom Audit
     runs-on: ubuntu-latest

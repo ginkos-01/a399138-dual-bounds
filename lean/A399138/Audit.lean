@@ -21,9 +21,43 @@ import A399138.PatternsN8N9
 #print axioms A399138.a8_le_124_from_L8
 #print axioms A399138.a9_le_157_from_L9
 
--- Witnesses and positive control (uses native_decide for O(k^2 log k) sort checks; ZERO sorryAx)
+-- Witnesses and positive control (length, bounds, ordering use kernel decide;
+-- O(k^2 log k) pair-direction check uses native_decide; ZERO sorryAx)
+#print axioms A399138.witness6_len
+#print axioms A399138.witness6_valid
+#print axioms A399138.witness7_len
+#print axioms A399138.witness7_valid
+#print axioms A399138.witness8_len
+#print axioms A399138.witness8_valid
+#print axioms A399138.witness9_len
+#print axioms A399138.witness9_valid
+#print axioms A399138.witness10_len
+#print axioms A399138.witness10_valid
+#print axioms A399138.witness11_len
+#print axioms A399138.witness11_valid
+#print axioms A399138.witness12_len
 #print axioms A399138.witness12_valid
+#print axioms A399138.witness13_len
+#print axioms A399138.witness13_valid
+#print axioms A399138.witness14_len
+#print axioms A399138.witness14_valid
+#print axioms A399138.witness15_len
+#print axioms A399138.witness15_valid
+#print axioms A399138.witness16_len
 #print axioms A399138.witness16_valid
+#print axioms A399138.sharp8_len
+#print axioms A399138.sharp8_fullHeights
+#print axioms A399138.sharp8_valid
+#print axioms A399138.sharp9_len
+#print axioms A399138.sharp9_fullHeights
 #print axioms A399138.sharp9_valid
+#print axioms A399138.sharp10_len
+#print axioms A399138.sharp10_fullHeights
+#print axioms A399138.sharp10_valid
+#print axioms A399138.sharp11_len
+#print axioms A399138.sharp11_fullHeights
+#print axioms A399138.sharp11_valid
+#print axioms A399138.sharp12_len
+#print axioms A399138.sharp12_fullHeights
 #print axioms A399138.sharp12_valid
 #print axioms A399138.existsPat0134_n9_pos_control

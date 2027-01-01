@@ -162,6 +162,30 @@ static std::vector<std::vector<int>> parse_patterns_from_json(const std::string&
     return out;
 }
 
+// Parse "sharpness_witness.heights" from ub_report_n{N}.json without external libs.
+static std::vector<int> parse_sharpness_heights_from_json(const std::string& path) {
+    std::ifstream ifs(path);
+    std::string text((std::istreambuf_iterator<char>(ifs)), std::istreambuf_iterator<char>());
+    size_t pos = text.find("\"sharpness_witness\"");
+    if (pos == std::string::npos) return {};
+    pos = text.find("\"heights\"", pos);
+    if (pos == std::string::npos) return {};
+    pos = text.find('[', pos);
+    if (pos == std::string::npos) return {};
+    std::vector<int> out;
+    std::string num;
+    for (size_t i = pos + 1; i < text.size(); ++i) {
+        char ch = text[i];
+        if (ch >= '0' && ch <= '9') {
+            num.push_back(ch);
+        } else if (ch == ',' || ch == ']') {
+            if (!num.empty()) { out.push_back(std::stoi(num)); num.clear(); }
+            if (ch == ']') break;
+        }
+    }
+    return out;
+}
+
 using Triple = std::array<int, 3>;
 
 static std::vector<Triple> precompute_ratio_triples_no_sym(
@@ -410,6 +434,20 @@ int main(int argc, char** argv) {
             std::cout << "]: " << (ok ? "CONFIRMED FORBIDDEN (0 solutions)" : "REFUTED!!") << std::endl;
             if (!ok) all_ok = false;
         }
+        auto sharp_h = parse_sharpness_heights_from_json(dir + "/ub_report_n" + std::to_string(n) + ".json");
+        if (sharp_h.empty()) {
+            std::cerr << "  positive control sharpness heights: MISSING in report JSON!" << std::endl;
+            all_ok = false;
+        } else {
+            auto t_pos = std::chrono::steady_clock::now();
+            bool forb = verify_pattern_forbidden_no_symmetry(n, pts, masks, sharp_h, t11, t12);
+            double dt_pos = std::chrono::duration<double>(std::chrono::steady_clock::now() - t_pos).count();
+            std::cout << "  positive control sharpness heights [";
+            for (size_t i = 0; i < sharp_h.size(); ++i) std::cout << (i ? "," : "") << sharp_h[i];
+            std::cout << "]: " << (!forb ? "CONFIRMED FEASIBLE" : "FALSELY FORBIDDEN!!")
+                      << " (" << dt_pos << "s)" << std::endl;
+            if (forb) all_ok = false;
+        }
         double dt = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
         std::cout << "[verify n=" << n << "] done in " << dt << "s" << std::endl;
     }
@@ -417,6 +455,6 @@ int main(int argc, char** argv) {
         std::cerr << "OVERALL: FAIL\n";
         return 1;
     }
-    std::cout << "OVERALL: ALL FORBIDDEN PATTERNS INDEPENDENTLY CONFIRMED (NO SYMMETRY REDUCTION)\n";
+    std::cout << "OVERALL: ALL FORBIDDEN PATTERNS AND POSITIVE CONTROLS CONFIRMED (NO SYMMETRY REDUCTION)\n";
     return 0;
 }

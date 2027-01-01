@@ -1,31 +1,46 @@
-=== OEIS A399138 Contribution Draft (ready to paste after uploading archive) ===
+=== OEIS A399138 Contribution Draft (v1.1.0 — Corrected Prior-Art Framing) ===
+
+WARNING: DO NOT SUBMIT SUPERSEDED a(n) BOUNDS AS RECORDS.
+Earlier December 2026 GitHub/Zenodo publications already beat both the single-axis
+full-layer upper bounds (a(8)<=124..a(12)<=281) and the n=12..16 lower-bound witnesses
+(192, 212, 244, 268, 296). Do NOT claim any of those as best-known bounds for a(n):
+- Tighter published upper bounds (Dec 12-26, 2026):
+  a(8)<=118 (Lee) / 116 (ArtificialZeng r015);
+  a(9)<=153 (hogaku) / 149 (ArtificialZeng r016);
+  a(10)<=190 (ArtificialZeng r016, hogaku);
+  a(11)<=231 (ArtificialZeng r016, hogaku);
+  a(12)<=276 (hogaku, Lean 4.24.0 + dual C++20, Zenodo 10.5281/zenodo.25668039).
+- Higher published lower bounds (Dec 21-22, 2026):
+  a(12)>=194, a(13)>=222 (Shankar, conjecture-lab);
+  a(14)>=248, a(15)>=284, a(16)>=312 (Rasmussen, no-three-in-line-cubes).
 
 Target sequence: https://oeis.org/A399138
-Definition: a(n) = maximum number of points in an n X n X n grid with no three collinear.
+Only submit the structural full-layer packing result below (not superseded a(n) records).
 
 --- Suggested COMMENTS ---
 
-Lower bounds for larger cubes (verified by exact integer cross products over all C(M,3) triples; witness files linked below):
-a(12) >= 192 (stabilizer order 12), a(13) >= 212 (order 24), a(14) >= 244 (order 24), a(15) >= 268 (order 24), a(16) >= 296 (order 24). - KWOK Chun, Dec 2026
-
-Certified upper bounds via exact generalized (non-equidistant) full-layer exclusion over all 2n-point 2D layers (A000755):
-Let F_max(n) be the maximum number of full (2n-point) parallel layers that can coexist in [n]^3 with no three collinear. Exhaustive exclusion across all height subsets H in {0..n-1} (with sharpness witnesses confirming exactness) gives:
-F_max(8) = 4 => a(8) <= 124;
-F_max(9) = 4 => a(9) <= 157 (improving 158 from Usta, hexagon:2612.03406v1);
-F_max(10) = 5 => a(10) <= 195 (improving 198 from Usta);
-F_max(11) = 5 => a(11) <= 236 (improving 239 from Usta);
-F_max(12) = 5 => a(12) <= 281. - KWOK Chun, Dec 2026
+Exact single-axis full-layer packing numbers F_max(n) (generalizing equidistant arithmetic-progression exclusion to arbitrary height subsets H in {0..n-1}):
+Let F_max(n) be the maximum number of full (2n-point, A000755) parallel planar layers that can coexist in {0..n-1}^3 with no three collinear points in R^3. Exhaustive exclusion across all 2^n height subsets (via 73 minimal forbidden patterns) together with verified F_max(n)-layer sharpness witnesses yields:
+F_max(8) = 4 (giving single-axis ceiling 124; sharpness heights [0,1,3,4]),
+F_max(9) = 4 (ceiling 157, improving Usta's equidistant ceiling 158; sharpness [0,1,3,4]),
+F_max(10) = 5 (ceiling 195, vs. Usta's 198; sharpness [0,1,2,7,8]),
+F_max(11) = 5 (ceiling 236, vs. Usta's 239; sharpness [0,1,3,8,10]),
+F_max(12) = 5 (ceiling 281; sharpness [0,1,2,7,11]).
+Because each F_max(n) is attained, single-axis full-layer exclusion alone cannot improve past these ceilings; tighter Dec 2026 upper bounds on a(n) require multi-axis coupling and/or near-full (2n-1)-point layers (Lee, ArtificialZeng, hogaku). - KWOK Chun, Jan 2027
 
 --- Suggested LINKS ---
 
-KWOK Chun (Ginkos), Verified lower-bound witnesses (a(12)..a(16)), certified upper bounds (a(8)<=124, a(9)<=157, a(10)<=195, a(11)<=236, a(12)<=281), Lean 4 formalization, and zero-dependency exact integer verifiers, https://doi.org/10.5281/zenodo.25763835, 2026.
+KWOK Chun (Ginkos), Exact full-layer packing numbers F_max(8..12) = 4,4,5,5,5 and the single-axis exclusion barrier for A399138 (Lean 4.37.1 formalization, reference witnesses for n=6..16, and exact-integer verifiers), v1.1.0, https://github.com/ginkos-01/a399138-dual-bounds/releases/tag/v1.1.0 (Zenodo concept/v1.0.1 DOI: https://doi.org/10.5281/zenodo.25763835), 2027.
 
 --- Notes to OEIS Editor (Submission Comments Box) ---
 
-All results are independently machine-checkable with zero floating-point arithmetic and zero trust in search heuristics (archived at Zenodo DOI 10.5281/zenodo.25763835; GitHub repository https://github.com/ginkos-01/a399138-dual-bounds with passing public GitHub Actions CI run https://github.com/ginkos-01/a399138-dual-bounds/actions/runs/52516930835):
-1. Witnesses n=6..16 (14,211,004 triples total, 0 collinear) pass standalone stdlib Python verifier verify_all.py (includes negative test).
-2. Full 2D layer sets L(n) match OEIS A000755/A000769 exactly and are certified complete by Kissat 4.0.5 SAT UNSAT blocking-clause runs (n=8,9,10) and an independent column-axis exhaustive C++20 enumerator (n=11,12, exact 1-to-1 set equality).
-3. All 73 minimized forbidden height patterns across n=8..12 are independently confirmed to have 0 valid layer assignments by verify_ub_patterns.cpp (no D_4 symmetry reduction), and verify_upper_bounds.py checks all 2^n height subsets plus exact sharpness witnesses.
-4. Zero-dependency Lean 4.37.1 formalization (lean/, no Mathlib, 0 sorry, audited in Audit.lean) proves Lemmas 1-2 and ub_n8..ub_n12 using pure standard axioms only, and proves end-to-end a8_le_124_from_L8 / a9_le_157_from_L9 plus witness6..16 / sharp8..12 checks (with native_decide disclosed transparently).
+This note deliberately reports F_max(n) as a structural barrier theorem for single-axis full-layer exclusion, NOT as record upper or lower bounds on a(n). All tighter December 2026 bounds on a(n) (Lee, Usta, Shankar, Brian Yu, ArtificialZeng, Rasmussen, hogaku) are explicitly credited in README.md and paper/main.tex.
 
-AI/tool-use disclosure: Search/exclusion engines, Lean 4 formalization, verifiers, and documentation were developed with AI assistance (Antigravity / Gemini coding agent) under human direction; every mathematical claim relies solely on the standalone exact-integer verifiers, Lean 4 proofs, and certificates listed above. See PROVENANCE.md.
+Verification summary (zero floating-point arithmetic; repository v1.1.0):
+1. All 73 minimized forbidden height patterns across n=8..12 are independently verified (0 compatible layer assignments, no D_4 symmetry reduction) by verify_ub_patterns.cpp, which also runs positive controls confirming each sharpness height set is feasible.
+2. verify_upper_bounds.py verifies all layer files against exact 2D cross products and D_4 orbits (A000755/A000769), pattern monotonicity, all 2^n height-subset exclusions, exact per-height z-layer occupancy of all 5 sharpness witnesses, and negative controls.
+3. Layer-set completeness for L(8)..L(10) is verified live in GitHub Actions CI by indep_enum_col_2d.cpp (column-by-column std::gcd ray-stepping with exhaustive 2D cross-product post-check); certify_2d_completeness.py is included so users with Kissat can reproduce the n=8..10 SAT UNSAT proofs from scratch (verify_upper_bounds.py reads the recorded JSON summary rather than re-running Kissat or DRAT proofs). L(11) and L(12) match indep_enum_col_2d.cpp 1-to-1 and OEIS A000755/A000769.
+4. verify_all.py checks all 11 reference witnesses n=6..16 (14,211,004 triples, 0 collinear) via stdlib Python only.
+5. lean/ (Lean 4.37.1, no Mathlib, 0 sorry, 0 sorryAx) proves Lemmas 1-2 and ub_n8..ub_n12 with pure standard axioms only, proves a8_le_124_from_L8 and a9_le_157_from_L9 conditionally on CompleteFullLayers (external), and audits every theorem in Audit.lean.
+
+AI/tool-use disclosure: Developed with AI assistance (Antigravity / Gemini coding agent) under human direction; every mathematical claim relies solely on standalone exact-integer verifiers and Lean 4 proofs. See PROVENANCE.md.

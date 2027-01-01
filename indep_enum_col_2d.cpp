@@ -1,13 +1,14 @@
 // Independent column-by-column exhaustive enumerator for 2n-point 2D NTIL layers.
 // Shares NO code or data structures with full_layer_ub.cpp:
 //   - Enumerates column-by-column (c = 0..n-1) rather than row-by-row.
-//   - Tests collinearity directly via exact integer 2D cross products on placed points
-//     (no precomputed Mask256 line-mask table).
+//   - Uses dynamic std::gcd integer ray-stepping into per-column forbidden-row
+//     bitmasks (no precomputed line-mask table), followed by exhaustive 2D
+//     integer cross-product post-verification of every enumerated layer.
 //   - Verifies exact 1-to-1 set equality against an existing layers_n{N}.txt file
 //     and checks exact D_4 orbit count.
 //
 // Compile: g++ -O3 -std=c++20 -fopenmp indep_enum_col_2d.cpp -o indep_enum_col_2d
-// Run:     ./indep_enum_col_2d 12 /home/antigravity/no3in3d/upper_bounds/layers_n12.txt
+// Run:     ./indep_enum_col_2d 12 ./upper_bounds/layers_n12.txt
 
 #include <algorithm>
 #include <array>
@@ -35,19 +36,9 @@ static inline bool is_collinear(Pt a, Pt b, Pt c) {
     return dr1 * dc2 - dc1 * dr2 == 0;
 }
 
-static inline bool valid_with_existing(const std::vector<Pt>& placed, Pt cand) {
-    int m = static_cast<int>(placed.size());
-    for (int i = 0; i < m; ++i) {
-        for (int j = i + 1; j < m; ++j) {
-            if (is_collinear(placed[i], placed[j], cand)) return false;
-        }
-    }
-    return true;
-}
-
-// Column-by-column DFS using direct integer cross products.
-// forbidden_col_mask[r] tracks whether (r, c) is forbidden for future columns via
-// dynamic integer cross-product checks computed on placement and restored on backtrack.
+// Column-by-column DFS using dynamic std::gcd integer ray-stepping.
+// forb_rows[cc] tracks forbidden rows in column cc computed on placement and
+// copied per recursive branch; every finished layer is post-checked via is_collinear().
 static void col_dfs(
     int n,
     int c,
@@ -105,13 +96,6 @@ static void col_dfs(
                 rr += sr;
                 cc += sc;
             }
-            rr = q.r + sr;
-            cc = q.c + sc;
-            while (cc < p_new.c && rr >= 0 && rr < n) {
-                if (cc >= c) next_forb[cc] |= static_cast<uint16_t>(1U << rr);
-                rr += sr;
-                cc += sc;
-            }
         }
     };
 
@@ -129,7 +113,6 @@ static void col_dfs(
             if (nf == 1 && r1 != forced[0] && r2 != forced[0]) continue;
             if ((f1[c] >> r2) & 1U) continue;
             Pt p2{r2, c};
-            // Double-check against row capacity and existing points via direct cross product
             std::vector<uint16_t> f2 = f1;
             mark_from(p2, f2);
             // Also block rows r1 and r2 in future columns if they now have 2 points

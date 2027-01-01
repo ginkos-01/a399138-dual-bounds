@@ -1,19 +1,20 @@
 cff-version: 1.2.0
-message: "If you use these bounds, witnesses, verifiers, or Lean 4 formalization, please cite this repository."
-title: "Tightened Upper Bounds and Frontier Lower Bounds for the 3D No-Three-in-Line Problem (OEIS A399138)"
+message: "If you use the exact full-layer packing numbers, barrier certificates, reference witnesses, verifiers, or Lean 4 formalization, please cite this repository."
+title: "Exact Full-Layer Packing Numbers and the Single-Axis Exclusion Barrier for the 3D No-Three-in-Line Problem (OEIS A399138)"
 authors:
   - family-names: "Kwok"
     given-names: "Chun"
     affiliation: "Ginkos"
-version: "1.0.1"
-date-released: "2026-12-29"
+version: "1.1.0"
+date-released: "2027-01-01"
 doi: "10.5281/zenodo.25763835"
 license: MIT
 repository-code: "https://github.com/ginkos-01/a399138-dual-bounds"
-url: "https://doi.org/10.5281/zenodo.25763835"
+url: "https://github.com/ginkos-01/a399138-dual-bounds/releases/tag/v1.1.0"
 keywords:
   - "OEIS A399138"
   - "no-three-in-line"
   - "combinatorics"
+  - "planar-layer exclusion"
   - "Lean 4"
   - "SAT certification"
