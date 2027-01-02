@@ -1,0 +1,39 @@
+[n=10] Loaded & validated 1135 layers in 0.017s
+[n=10] Loaded & validated 1135 layers; proving a(10) <= 190 (target=191, excess=1, centrality=1, stab=1, lfar=1, threads=4)
+  [1/35] (0,0,0) match=66770 skip=44440 valid=22330 px=8112 py=8484 pz=5734 unres=0 near=16312/144/1843 lfar=4179/31762 dt=1.74s t=1.74s
+  [2/35] (0,0,1) match=29950 skip=132 valid=15244 px=6264 py=3954 pz=5026 unres=0 near=5350/30/229 lfar=2561/9176 dt=0.68s t=2.42s
+  [3/35] (0,0,2) match=23591 skip=88 valid=6947 px=4183 py=1819 pz=945 unres=0 near=575/1/7 lfar=460/1018 dt=0.22s t=2.64s
+  [4/35] (0,0,3) match=21202 skip=87 valid=3529 px=3081 py=382 pz=66 unres=0 near=54/0/0 lfar=45/78 dt=0.10s t=2.73s
+  [5/35] (0,0,4) match=11902 skip=79 valid=1828 px=1675 py=125 pz=28 unres=0 near=17/0/0 lfar=16/30 dt=0.06s t=2.79s
+  [6/35] (0,1,1) match=44887 skip=22320 valid=8595 px=4078 py=2903 pz=1614 unres=0 near=1760/7/42 lfar=698/1917 dt=0.28s t=3.07s
+  [7/35] (0,1,2) match=34671 skip=0 valid=7789 px=5283 py=1782 pz=724 unres=0 near=475/2/3 lfar=278/537 dt=0.22s t=3.29s
+  [8/35] (0,1,3) match=27035 skip=0 valid=3648 px=3163 py=411 pz=74 unres=0 near=55/0/1 lfar=20/31 dt=0.09s t=3.38s
+  [9/35] (0,1,4) match=18521 skip=0 valid=2027 px=1820 py=183 pz=24 unres=0 near=26/0/0 lfar=3/7 dt=0.07s t=3.45s
+  [10/35] (0,2,2) match=33440 skip=16642 valid=2235 px=1962 py=227 pz=46 unres=0 near=29/0/0 lfar=33/39 dt=0.06s t=3.50s
+  [11/35] (0,2,3) match=38710 skip=0 valid=2864 px=2757 py=97 pz=10 unres=0 near=12/0/0 lfar=8/10 dt=0.12s t=3.62s
+  [12/35] (0,2,4) match=33407 skip=0 valid=1793 px=1755 py=37 pz=1 unres=0 near=0/0/0 lfar=3/3 dt=0.09s t=3.71s
+  [13/35] (0,3,3) match=32674 skip=16267 valid=590 px=589 py=1 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.04s t=3.74s
+  [14/35] (0,3,4) match=32598 skip=0 valid=598 px=597 py=1 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.04s t=3.78s
+  [15/35] (0,4,4) match=28717 skip=14260 valid=361 px=360 py=1 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.02s t=3.80s
+  [16/35] (1,1,1) match=30206 skip=20128 valid=2971 px=1971 py=644 pz=356 unres=0 near=462/1/6 lfar=174/403 dt=0.10s t=3.91s
+  [17/35] (1,1,2) match=25999 skip=228 valid=5249 px=4088 py=752 pz=409 unres=0 near=293/1/2 lfar=169/345 dt=0.13s t=4.04s
+  [18/35] (1,1,3) match=20425 skip=169 valid=3442 px=3062 py=303 pz=77 unres=0 near=59/0/0 lfar=60/97 dt=0.08s t=4.12s
+  [19/35] (1,1,4) match=10992 skip=127 valid=1513 px=1401 py=97 pz=15 unres=0 near=28/0/0 lfar=17/24 dt=0.04s t=4.17s
+  [20/35] (1,2,2) match=55363 skip=27583 valid=4226 px=3787 py=330 pz=109 unres=0 near=107/0/3 lfar=99/144 dt=0.11s t=4.28s
+  [21/35] (1,2,3) match=47335 skip=0 valid=5049 px=4875 py=153 pz=21 unres=0 near=26/0/0 lfar=23/36 dt=0.12s t=4.40s
+  [22/35] (1,2,4) match=34753 skip=0 valid=2749 px=2674 py=69 pz=6 unres=0 near=10/0/0 lfar=5/6 dt=0.08s t=4.48s
+  [23/35] (1,3,3) match=51635 skip=25765 valid=1384 px=1376 py=4 pz=4 unres=0 near=1/0/0 lfar=0/0 dt=0.05s t=4.53s
+  [24/35] (1,3,4) match=42407 skip=0 valid=1766 px=1755 py=11 pz=0 unres=0 near=0/0/0 lfar=1/1 dt=0.07s t=4.60s
+  [25/35] (1,4,4) match=38368 skip=19073 valid=629 px=628 py=0 pz=1 unres=0 near=1/0/0 lfar=0/0 dt=0.04s t=4.64s
+  [26/35] (2,2,2) match=40317 skip=26982 valid=1660 px=1580 py=64 pz=16 unres=0 near=13/0/0 lfar=23/31 dt=0.05s t=4.69s
+  [27/35] (2,2,3) match=39241 skip=664 valid=2730 px=2693 py=34 pz=3 unres=0 near=2/0/0 lfar=8/9 dt=0.08s t=4.77s
+  [28/35] (2,2,4) match=40728 skip=693 valid=1920 px=1902 py=16 pz=2 unres=0 near=1/0/0 lfar=2/2 dt=0.06s t=4.83s
+  [29/35] (2,3,3) match=86126 skip=42939 valid=1245 px=1241 py=3 pz=1 unres=0 near=0/0/0 lfar=1/1 dt=0.06s t=4.89s
+  [30/35] (2,3,4) match=88015 skip=0 valid=2122 px=2112 py=9 pz=1 unres=0 near=1/0/0 lfar=0/0 dt=0.11s t=5.00s
+  [31/35] (2,4,4) match=82209 skip=40971 valid=869 px=867 py=2 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.06s t=5.06s
+  [32/35] (3,3,3) match=48104 skip=32379 valid=213 px=213 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.02s t=5.08s
+  [33/35] (3,3,4) match=47533 skip=1166 valid=503 px=503 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.07s t=5.16s
+  [34/35] (3,4,4) match=108065 skip=53906 valid=454 px=453 py=1 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.06s t=5.22s
+  [35/35] (4,4,4) match=36516 skip=24343 valid=149 px=149 py=0 pz=0 unres=0 near=2/0/0 lfar=0/0 dt=0.02s t=5.24s
+[SUMMARY n=10] matched=1452412 sym_skipped=431431 valid=121221 pruned_x=83009 pruned_y=22899 pruned_z=15313 near_calls=25671 near_pass=186 near_deferred=2136 lfar_instant=8886/45707 unresolved=0 total_s=5.243
+PASS a(10) <= 190

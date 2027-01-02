@@ -25,14 +25,14 @@
 \newcommand{\Fmax}{F_{\max}}
 \newcommand{\stab}{\operatorname{Stab}}
 
-\title{\textbf{Exact Full-Layer Packing Numbers and the Single-Axis\\
-Exclusion Barrier for the 3D No-Three-in-Line Problem\\
-(OEIS \texttt{A399138})}}
+\title{\textbf{First Nontrivial Upper Bound $a(13) \le 325$ and Exact\\
+Single-Axis Full-Layer Packing Numbers $\Fmax(8,\dots,13)$ for the\\
+3D No-Three-in-Line Problem (OEIS \texttt{A399138})}}
 
 \author{KWOK Chun\\
 \small Ginkos}
 
-\date{January 2027 \quad (\texttt{v1.1.0})}
+\date{January 2027 \quad (\texttt{v2.0.0})}
 
 \begin{document}
 \maketitle
@@ -40,63 +40,55 @@ Exclusion Barrier for the 3D No-Three-in-Line Problem\\
 \begin{abstract}
 Let $a(n)$ (\textsc{OEIS} \texttt{A399138}) denote the maximum cardinality of a subset
 $S \subseteq \{0,\dots,n-1\}^3$ containing no three collinear points in $\R^3$.
-We generalize the planar-layer exclusion method of Usta~\cite{usta2026} from equidistant
-arithmetic progressions to \emph{arbitrary height subsets} $H \subseteq \{0,\dots,n-1\}$,
-determining the exact maximum number $\Fmax(n)$ of full ($2n$-point) parallel planar layers
-that can coexist simultaneously for every $n \in \{8,9,10,11,12\}$:
-\[
-\Fmax(8) = 4, \qquad \Fmax(9) = 4, \qquad \Fmax(10) = 5, \qquad \Fmax(11) = 5, \qquad \Fmax(12) = 5.
-\]
-Via $a(n) \le 2n^2 - (n - \Fmax(n))$, this yields the exact single-axis full-layer ceilings
-\[
-a(8) \le 124, \qquad a(9) \le 157, \qquad a(10) \le 195, \qquad a(11) \le 236, \qquad a(12) \le 281,
-\]
-tightening Usta's equidistant bounds ($a(9) \le 158$, $a(10) \le 198$, $a(11) \le 239$) to the
-sharpest possible limit of single-axis full-layer exclusion. Because every $\Fmax(n)$ is
-attained by a verified $\Fmax(n)$-layer 3D sharpness witness, this establishes a rigorous
-\emph{structural exclusion barrier}: single-axis full-layer exclusion alone cannot improve past
-these ceilings by even one point. Tighter December~2026 upper bounds on $a(n)$ published
-independently on GitHub---$a(8)\le 118$~\cite{lee2026} / $116$~\cite{artificialzeng2026},
-$a(9)\le 153$~\cite{hogaku2026} / $149$~\cite{artificialzeng2026},
-$a(10)\le 190$ and $a(11)\le 231$~\cite{artificialzeng2026,hogaku2026}, and
-$a(12)\le 276$~\cite{hogaku2026}---overcome this barrier through multi-axis full-section
-coupling and/or near-full $(2n-1)$-point layer analysis.
+We establish two new exact results for this problem, with zero floating-point arithmetic and
+zero symmetry assumptions on~$S$:
 
-For completeness, we also bundle independently verified symmetry-stratified CP-SAT and
-large-neighborhood-search \emph{reference} lower-bound witnesses for $n = 6,\dots,16$
-($14{,}211{,}004$ triples checked, $0$ collinear); for $n = 12,\dots,16$
-($192, 212, 244, 268, 296$), these are \emph{not} claimed as current world records, as stronger
-constructions were published in December~2026 by Shankar~\cite{shankar2026}
-($a(12)\ge 194$, $a(13)\ge 222$) and Rasmussen~\cite{rasmussen2026}
-($a(14)\ge 248$, $a(15)\ge 284$, $a(16)\ge 312$). Every claim is backed by exact-integer
-verifiers (zero floating-point operations), a portable Kissat completeness certifier, a live
-CI column-axis enumerator for $n = 8,9,10$, symmetry-free forbidden-pattern re-verification
-with positive controls, and a zero-dependency \textsc{Lean}~4.37.1 formalization (no Mathlib,
-zero \texttt{sorry}) with a complete \texttt{\#print axioms} audit.
+\smallskip
+\noindent\textbf{1.\ First nontrivial upper bound for $n = 13$:} We prove
+\[
+a(13) \le 325,
+\]
+improving the trivial bound $2 \cdot 13^2 = 338$ by $13$ points and beating the exact
+single-axis full-layer barrier ($331$) by $6$ points. The proof couples full $2n$-point
+sections across all three coordinate axes via $B_3$ centrality reduction, exact
+stabilizer canonicalization $\stab_{B_3}(x_0,y_0,z_0)$, a directional capacity bound, an exact
+far-face ($L_{\mathrm{far}}$) two-branch case split, and a row-and-column MRV near-full
+$(2n-1)$-point solver across all $\binom{9}{3} = 84$ reduced height triples
+($1{,}006{,}294$ valid canonical triples, $0$ unresolved, $1{,}054.99\,\text{s}$ total).
+
+\smallskip
+\noindent\textbf{2.\ Exact single-axis full-layer packing numbers for $n = 8,\dots,13$:}
+Generalizing Usta's equidistant planar-layer exclusion~\cite{usta2026} to \emph{arbitrary}
+height subsets $H \subseteq \{0,\dots,n-1\}$, we determine the exact maximum number
+$\Fmax(n)$ of simultaneously realizable full ($2n$-point) parallel layers:
+\[
+\Fmax(8)=4,\quad \Fmax(9)=4,\quad \Fmax(10)=5,\quad \Fmax(11)=5,\quad \Fmax(12)=5,\quad \Fmax(13)=6,
+\]
+yielding the sharp single-axis exclusion ceilings
+$124, 157, 195, 236, 281, 331$ (via $87$ minimized forbidden patterns and $6$ verified
+sharpness witnesses). Every reduction theorem underlying both results is formalized in
+\textsc{Lean}~4.37.1 (zero Mathlib, zero \texttt{sorry}, pure standard axioms only), and the
+computational certificates are independently cross-audited by a direct cross-product
+column-axis enumerator, a symmetry-free C++20 pattern verifier, live $n = 13$ ablations, and
+an independent Kissat SAT + brute-force 3D cross-auditor.
+
+For completeness, the repository also includes verified symmetry-stratified reference
+lower-bound witnesses for $n = 6,\dots,16$ ($14{,}211{,}004$ triples, $0$ collinear); for
+$n = 12,\dots,16$ (sizes $192, 212, 244, 268, 296$), these are \emph{not} claimed as records,
+as December~2026 constructions by Shankar~\cite{shankar2026} and Rasmussen~\cite{rasmussen2026}
+achieve larger sizes.
 \end{abstract}
 
 \noindent\textbf{MSC 2020:} 05B30, 52C10, 05-04, 68V15.\\
-\textbf{Keywords:} no-three-in-line problem, three-dimensional integer grids, \textsc{OEIS} \texttt{A399138}, planar-layer exclusion, structural barrier, SAT certification, \textsc{Lean}~4 formalization.
+\textbf{Keywords:} no-three-in-line problem, three-dimensional integer grids, \textsc{OEIS} \texttt{A399138}, three-axis coupling, planar-layer exclusion, \textsc{Lean}~4 formalization, SAT certification.
 
 \medskip
-\noindent\textbf{Repository (\texttt{v1.1.0}):} \href{https://github.com/ginkos-01/a399138-dual-bounds/releases/tag/v1.1.0}{\texttt{github.com/ginkos-01/a399138-dual-bounds/releases/tag/v1.1.0}}\\
-\noindent\textbf{Zenodo DOI (\texttt{v1.0.1} archive):} \href{https://doi.org/10.5281/zenodo.25763835}{\texttt{https://doi.org/10.5281/zenodo.25763835}}
-
-\medskip
-\noindent\textbf{Revision Note (\texttt{v1.1.0}, Jan~1, 2027).}
-An adversarial GitHub prior-art audit after \texttt{v1.0.1} (Dec~29, 2026) identified
-December~12--26, 2026 public repositories that establish tighter upper bounds on $a(n)$
-(\cite{lee2026,artificialzeng2026,hogaku2026}) and larger lower-bound witnesses for
-$n = 12,\dots,16$ (\cite{shankar2026,rasmussen2026}). Version~\texttt{v1.1.0} corrects all
-prior-art attributions, reframes the contribution accurately around the exact single-axis
-full-layer packing barrier $\Fmax(8,\dots,12) = 4,4,5,5,5$, ships
-\texttt{certify\_2d\_completeness.py}, cleans dead code and inaccurate prose in
-\texttt{indep\_enum\_col\_2d.cpp}, adds monotonicity/per-layer-count/positive-control checks,
-and strengthens the \textsc{Lean}~4.37.1 proof and axiom audit.
+\noindent\textbf{Repository (\texttt{v2.0.0}):} \href{https://github.com/ginkos-01/a399138-dual-bounds/releases/tag/v2.0.0}{\texttt{github.com/ginkos-01/a399138-dual-bounds/releases/tag/v2.0.0}}\\
+\noindent\textbf{Prior Zenodo DOI (\texttt{v1.0.1} archive):} \href{https://doi.org/10.5281/zenodo.25763835}{\texttt{https://doi.org/10.5281/zenodo.25763835}}
 
 \section{Introduction and Prior Art}
 
-The three-dimensional no-three-in-line problem asks for the maximum size $a(n)$
+The three-dimensional no-three-in-line problem asks for the maximum cardinality $a(n)$
 (\textsc{OEIS} \texttt{A399138}~\cite{oeis}) of a point set $S \subseteq \{0,\dots,n-1\}^3$
 such that no three distinct points $p_1, p_2, p_3 \in S$ are collinear in $\R^3$.
 Equivalently, in exact integer arithmetic,
@@ -111,15 +103,15 @@ most two points. Kudriashov~\cite{kudriashov2026} determined the exact values
 \[
 a(1),\dots,a(6) = 1, 8, 16, 28, 40, 64,
 \]
-proved the prime construction $a(p) \ge p^2$ (Proposition~3.1, giving $a(13) \ge 169$),
-established $a(7) \le 90$ (improving Withers's Nov~2026 bound $a(7) \le 97$ cited on
+proved the prime bound $a(p) \ge p^2$ (Proposition~3.1, giving $a(13) \ge 169$), established
+$a(7) \le 90$ (improving Withers's Nov~2026 bound $a(7) \le 97$ cited on
 \textsc{OEIS}~\texttt{A399138}~\cite{oeis}), and gave constructive lower bounds
-$a(7) \ge 73$, $a(8) \ge 94$, $a(9) \ge 116$, $a(10) \ge 138$, and $a(11) \ge 164$.
-Subsequent December~2026 results across \textsc{OEIS}, arXiv, Hexagon, and GitHub established:
+$73, 94, 116, 138, 164$ for $n = 7,\dots,11$. Subsequent December~2026 results across
+\textsc{OEIS}, arXiv, Hexagon, and GitHub established:
 \begin{itemize}
 \item \textbf{Lower bounds:}
-  $a(7) \ge 74$ (Zhuang, Dec~2, 2026, cited in \textsc{OEIS}~\texttt{A399138}~\cite{oeis};
-  and Nishida~\cite{nishida2026}, Proposition~5 and Appendix~A);
+  $a(7) \ge 74$ (Zhuang, Dec~2, 2026, \textsc{OEIS}~\texttt{A399138};
+  Nishida~\cite{nishida2026}, Proposition~5 and Appendix~A);
   $a(9) \ge 117$ (Usta~\cite{usta2026}, Dec~17, 2026);
   $a(12) \ge 194$, $a(13) \ge 222$, $a(14) \ge 242$, $a(15) \ge 266$, and $a(16) \ge 296$
   (Shankar~\cite{shankar2026}, Dec~21, 2026; note also R.~Chen's Dec~20 pending OEIS draft
@@ -127,165 +119,241 @@ Subsequent December~2026 results across \textsc{OEIS}, arXiv, Hexagon, and GitHu
   $a(14) \ge 248$, $a(15) \ge 284$, and $a(16) \ge 312$
   (Rasmussen~\cite{rasmussen2026}, Dec~22, 2026, extending through $n = 24$).
 \item \textbf{Upper bounds:}
-  $a(7) \le 88$ and $a(8) \le 118$ (Lee~\cite{lee2026}, Dec~12, 2026, using three-direction
-  full and near-full layers);
+  $a(7) \le 88$ and $a(8) \le 118$ (Lee~\cite{lee2026}, Dec~12, 2026);
   $a(9) \le 158$, $a(10) \le 198$, and $a(11) \le 239$ (Usta~\cite{usta2026}, Dec~17, 2026,
-  ruling out equidistant $3$- or $4$-term arithmetic progressions of full planar layers,
-  formalized in \textsc{Lean}~4 with internal layer-enumeration coverage and
-  \texttt{decide +kernel} witness checks);
+  equidistant full-layer progressions in \textsc{Lean}~4 with internal layer-enumeration
+  coverage and \texttt{decide +kernel} witness checks);
   $a(7) \le 80$ (Brian Yu / Byeonghoon Yu~\cite{yu2026}, Dec~21/27, 2026);
   reported bounds $a(7) \le 86$, $a(8) \le 116$, $a(9) \le 149$, $a(10) \le 190$, and
   $a(11) \le 231$ (ArtificialZeng~\cite{artificialzeng2026}, records~015--016, Dec~22, 2026);
   and $a(12) \le 276$ (hogaku~\cite{hogaku2026}, Dec~26, 2026, formal \textsc{Lean}~4.24.0
-  proof with no external coverage hypothesis and dual C++20 verification, together with C++20
-  logs for $a(9) \le 153$, $a(10) \le 190$, $a(11) \le 231$, and an exact rational single-plane
-  LP relaxation barrier at~$276$).
+  proof with no external coverage hypothesis and dual C++20 verification, plus C++20 logs for
+  $a(9) \le 153$, $a(10) \le 190$, $a(11) \le 231$, and a single-plane LP barrier at~$276$).
 \end{itemize}
-Against this landscape, the distinctive contribution of the present note is to determine the
-\emph{exact} single-axis full-layer packing numbers $\Fmax(n)$ for $n = 8,\dots,12$, thereby
-pinning down the precise theoretical ceiling of single-axis full-layer exclusion.
+As of January~2027, no nontrivial upper bound below $2 \cdot 13^2 = 338$ had been published
+for $n = 13$. Our two headline contributions are Theorem~\ref{thm:a13} ($a(13) \le 325$) and
+Theorem~\ref{thm:ub} (exact $\Fmax(8,\dots,13) = 4,4,5,5,5,6$, extending our \texttt{v1.1.0}
+single-axis barrier sequence to $n = 13$). We make no record claims for $a(8),\dots,a(12)$
+or for any reference lower-bound witness in Section~\ref{sec:lb}.
 
-\section{Generalized Non-Equidistant Planar-Layer Exclusion}
+\section{Theorem 1: First Nontrivial Upper Bound \texorpdfstring{$a(13) \le 325$}{a(13) <= 325}}\label{sec:a13}
+
+Let $L(n)$ denote the set of all $2n$-point subsets of $\{0,\dots,n-1\}^2$ with no three
+collinear points ($|L(n)| = \textsc{A000755}(n)$, dihedral $D_4$ orbit count
+$\textsc{A000769}(n)$~\cite{oeis}). Write $S_x(c) = \{p \in S : p_x = c\}$,
+$S_y(c) = \{p \in S : p_y = c\}$, and $S_z(c) = \{p \in S : p_z = c\}$. Call a slice
+\emph{full} if it has $2n$ points, \emph{near-full} if it has $2n - 1$ points, and
+\emph{deficient} if it has at most $2n - 2$ points. Let $F_\alpha(S)$ and $D_\alpha(S)$
+denote the sets of full and deficient slice indices along axis $\alpha \in \{x,y,z\}$.
+
+\subsection{Exact Reduction Framework (Formalized in \texttt{ThreeAxis.lean})}
+
+The following lemmas hold for every $n \ge 1$ and are proved in pure-kernel
+\textsc{Lean}~4.37.1 using only standard axioms (file
+\texttt{lean/A399138/ThreeAxis.lean}, Section~\ref{sec:cert}):
+
+\begin{lemma}[Directional Capacity Bound]\label{lem:cap}
+For any admissible $S \subseteq \{0,\dots,n-1\}^3$ ($n \ge 1$) and any axis
+$\alpha \in \{x,y,z\}$,
+\[
+|S| + |D_\alpha(S)| \le n(2n - 1) + |F_\alpha(S)|.
+\]
+In particular, if $|F_\alpha(S)| < |D_\alpha(S)| + e$ ($e \ge 1$), then
+$|S| < n(2n - 1) + e$.
+\end{lemma}
+
+\begin{proof}
+Each of the $n$ slices has size at most $2n$, contributing $1$ above $2n - 1$ when full,
+$0$ when near-full, and at least $-1$ when deficient. Summing over all $n$ slices gives
+$|S| \le n(2n - 1) + |F_\alpha(S)| - |D_\alpha(S)|$.
+\end{proof}
+
+\begin{lemma}[Pigeonhole Full Slices and $B_3$ Centrality Reduction]\label{lem:central}
+If $S \subseteq \{0,\dots,n-1\}^3$ is admissible and $|S| > n(2n - 1)$, then $S$ has at
+least one full slice on each axis $x, y, z$. Moreover, there exists a $B_3$-equivalent
+admissible set $S'$ with $|S'| = |S|$ and full slices at coordinates
+\[
+0 \le x_0 \le y_0 \le z_0 \le \lfloor (n-1)/2 \rfloor
+\]
+such that along every axis $\alpha \in \{x,y,z\}$ with center index $\alpha_0$, every slice
+$c$ satisfying $\alpha_0 < c < n - 1 - \alpha_0$ is \emph{not} full.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:cap}, $|S| > n(2n-1)$ forces $|F_\alpha(S)| \ge 1$ on each axis $\alpha$.
+For each axis, pick a full slice maximizing $\min(c, n-1-c)$; reflect that axis if
+$c > n-1-c$ so the chosen index lies in $\{0,\dots,\lfloor(n-1)/2\rfloor\}$ and no slice
+strictly closer to the center is full. Finally, permute the three axes (an element of
+$S_3 \subset B_3$) to sort the three indices as $x_0 \le y_0 \le z_0$. Every element of the
+cube symmetry group $B_3$ (order $48$) preserves admissibility and cardinality.
+\end{proof}
+
+For a fixed triple $(x_0, y_0, z_0)$ with $0 \le x_0 \le y_0 \le z_0 \le \lfloor(n-1)/2\rfloor$,
+any admissible $S'$ satisfying Lemma~\ref{lem:central} determines three intersecting full
+layers $(A, B, C) \in L(n)^3$ on the planes $x = x_0$, $y = y_0$, $z = z_0$. They must agree
+on their three pairwise intersection lines (each carrying $2$ points) and contain no
+3D collinear triple in their union $U = A \cup B \cup C$. Furthermore, the stabilizer
+subgroup $\stab_{B_3}(x_0, y_0, z_0)$ acts on compatible triples $(A, B, C)$ while preserving
+both admissibility and centrality (giving up to a $48\times$ reduction at the cube center),
+so without loss of generality we keep only the lexicographically minimal representative
+$(A, B, C)$ in its $\stab_{B_3}(x_0, y_0, z_0)$-orbit.
+
+\begin{lemma}[3D Ray-Stepping Projection and Far-Face Case Split]\label{lem:lfar}
+(a)~For distinct $p_1, p_2 \in S'$ with $p_2 - p_1 = g(s_u, s_v, s_w)$ ($g \in \Z \setminus \{0\}$),
+every distinct lattice point $q = p_1 + k(s_u, s_v, s_w)$ ($k \in \Z$) is collinear with
+$p_1, p_2$ and hence excluded from~$S'$.\\
+(b)~For a fixed axis $\alpha$ with central full slice $\alpha_0$ and target excess $e = 1$,
+suppose $F_\alpha(S') \subseteq \{\alpha_0, h_{\mathrm{far}}\}$ and $|D_\alpha(S')| \ge 1$
+unconditionally. If every full layer $L_{\mathrm{far}} \in L(n)$ compatible with
+$U$ at $h_{\mathrm{far}}$ forces $|D_\alpha(S')| \ge 2$ when $S'_\alpha(h_{\mathrm{far}}) = L_{\mathrm{far}}$,
+then $|S'| \le n(2n - 1)$.
+\end{lemma}
+
+\subsection{Why \texorpdfstring{$n = 13$}{n = 13} Is Structurally Favorable}
+
+Although $n = 13$ is larger than $n = 12$, two arithmetic properties make exhaustive
+three-axis coupling dramatically more tractable at $n = 13$:
+\begin{enumerate}
+\item \textbf{Smaller full-layer universe:} $|L(13)| = 3{,}622$ ($499$ $D_4$ orbits) is
+  \emph{smaller} than $|L(12)| = 4{,}348$ ($566$ orbits), yielding fewer raw intersecting
+  layer triples across the cube.
+\item \textbf{Composite span $n - 1 = 12$:} Unlike $n = 12$ (where $n - 1 = 11$ is prime),
+  $13 - 1 = 12$ is divisible by $2, 3, 4,$ and $6$. When a triple lies at the corner
+  $(x_0, y_0, z_0) = (0,0,0)$ and the opposite face $h = 12$ is full ($L_{\mathrm{far}}$),
+  integer-ratio lines joining $h = 0$ and $h = 12$ hit the midpoint plane $h = 6$
+  (divisor $2$) and trisection planes $h = 4, 8$ (divisor $3$) heavily. Consequently,
+  under Lemma~\ref{lem:lfar}(b), fixing $L_{\mathrm{far}}$ collapses $f = 2$ cases with
+  zero DFS branching in our unit-propagation filter.
+\end{enumerate}
+
+\begin{theorem}[First Nontrivial Upper Bound for $n = 13$]\label{thm:a13}
+\[
+a(13) \le 325.
+\]
+That is, no subset $S \subseteq \{0,\dots,12\}^3$ of size $326 = 13 \cdot 25 + 1$ avoids
+three collinear points. This improves the trivial bound $2 \cdot 13^2 = 338$ by $13$ points
+and improves the exact single-axis full-layer barrier ($331$, Theorem~\ref{thm:ub}) by
+$6$ points.
+\end{theorem}
+
+\begin{proof}[Computational proof summary (\texttt{three\_axis\_ub.cpp})]
+The solver sets $target = 13 \cdot 25 + 1 = 326$ ($e = 1$) and iterates over all
+$\binom{7+2}{3} = 84$ central height triples $0 \le x_0 \le y_0 \le z_0 \le 6$ using exact
+integer arithmetic throughout:
+(i)~dual row/column \texttt{Grid16} bitboards with precomputed line masks and a
+\texttt{gcd3\_lut[16][16][16]} ray-stepping table;
+(ii)~exact $\stab_{B_3}(x_0,y_0,z_0)$ canonicalization;
+(iii)~$L(13)$ one-hit filtering for near-full ($25$-point) slice feasibility plus exact
+$L_{\mathrm{far}}$ two-branch splitting when $f = 2$; and
+(iv)~a row-and-column MRV solver with forced-cell unit propagation (\texttt{NearFullSolver})
+scheduled via $6$-tier pooled iterative deepening across the three axes, with caps
+$\{(500,3),(3000,6),(15000,6),(80000,6),(400000,12),(\infty,100)\}$.
+
+Table~\ref{tab:a13} summarizes the complete unified run across all $84/84$ triples
+(raw logs stored verbatim in \texttt{upper\_bounds/three\_axis\_logs/}). Every single one of
+the $1{,}006{,}294$ valid canonical intersecting layer triples is refuted on at least one
+axis, leaving \textbf{zero unresolved triples}. As fast sanity benchmarks, the identical
+binary reproduces $a(9) \le 153$ ($0.868\,\text{s}$), $a(10) \le 190$ ($5.243\,\text{s}$),
+and $a(11) \le 231$ ($6.615\,\text{s}$) with $0$ unresolved triples.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete unified proof log summary for Theorem~\ref{thm:a13} ($a(13) \le 325$,
+$4$ OpenMP threads, logs in \texttt{upper\_bounds/three\_axis\_logs/}). Note that
+$371{,}853 + 284{,}750 + 349{,}691 = 1{,}006{,}294$.}
+\label{tab:a13}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Chunk & Matched & Sym.\ skip & Valid & $p_x$ & $p_y$ & $p_z$ & $L_{\mathrm{far}}$ inst. & Unr. & Time (s) \\
+\midrule
+$[1..1]$ $(0,0,0)$ & 520{,}095 & 346{,}585 & 173{,}510 & 65{,}188 & 44{,}779 & 63{,}543 & 766 / 372{,}297 & 0 & 429.061 \\
+$[2..15]$ & 2{,}532{,}612 & 438{,}158 & 437{,}882 & 127{,}060 & 123{,}870 & 186{,}952 & 6{,}187 / 282{,}366 & 0 & 508.411 \\
+$[16..84]$ & 19{,}417{,}694 & 9{,}451{,}361 & 394{,}902 & 179{,}605 & 116{,}101 & 99{,}196 & 2{,}672 / 52{,}386 & 0 & 117.516 \\
+\midrule
+\textbf{Total (84/84)} & \textbf{22{,}470{,}401} & \textbf{10{,}236{,}104} & \textbf{1{,}006{,}294} & \textbf{371{,}853} & \textbf{284{,}750} & \textbf{349{,}691} & \textbf{9{,}625 / 707{,}049} & \textbf{0} & \textbf{1{,}054.988} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Theorem 2: Exact Single-Axis Full-Layer Barrier (\texorpdfstring{$n = 8,\dots,13$}{n = 8..13})}\label{sec:barrier}
 
 \begin{definition}
-For $n \ge 1$, let $L(n)$ be the set of all $2n$-point subsets of $\{0,\dots,n-1\}^2$ with no
-three collinear points. Its cardinality is $|L(n)| = \textsc{A000755}(n)$ and its count of
-dihedral $D_4$ equivalence classes is $\textsc{A000769}(n)$~\cite{oeis}. Let $\Fmax(n)$ be
-the largest integer $k$ for which there exist heights $0 \le z_0 < z_1 < \dots < z_{k-1} \le n-1$
-and planar layers $S_0, S_1, \dots, S_{k-1} \in L(n)$ such that
-\[
-\bigcup_{i=0}^{k-1} (S_i \times \{z_i\}) \subseteq \{0,\dots,n-1\}^3
-\]
-contains no three collinear points in $\R^3$.
+Let $\Fmax(n)$ be the largest integer $k$ for which there exist heights
+$0 \le z_0 < z_1 < \dots < z_{k-1} \le n-1$ and full planar layers $S_0,\dots,S_{k-1} \in L(n)$
+such that $\bigcup_{i=0}^{k-1} (S_i \times \{z_i\}) \subseteq \{0,\dots,n-1\}^3$ contains no
+three collinear points in $\R^3$.
 \end{definition}
 
-\begin{lemma}[Layer-Count Upper Bound]\label{lem:ub}
-For every integer $n \ge 1$ and any $F \ge \Fmax(n)$,
-\[
-a(n) \le 2n^2 - (n - F).
-\]
+\begin{lemma}[Layer-Count Bound and Affine Invariance]\label{lem:affine}
+(a)~For every $n \ge 1$ and $F \ge \Fmax(n)$, $a(n) \le 2n^2 - (n - F)$.\\
+(b)~For $p_0,p_1,p_2 \in \Z^2$ and $z_0 < z_1 < z_2$, put $g = \gcd(z_1-z_0, z_2-z_1)$,
+$a = (z_1-z_0)/g$, and $b = (z_2-z_1)/g$. Then $(p_0,z_0), (p_1,z_1), (p_2,z_2)$ are
+collinear iff $(a+b)p_1 = bp_0 + ap_2$. This condition is invariant under all affine maps
+$z \mapsto t + cz$ ($c \ge 1$) and reflections $z \mapsto t - cz$ (swapping $a \leftrightarrow b$).
+Hence excluding a normalized pattern $P$ excludes all its affine and reflected copies.
 \end{lemma}
 
-\begin{proof}
-Let $S \subseteq \{0,\dots,n-1\}^3$ have no three collinear points. For each height
-$z \in \{0,\dots,n-1\}$ and row $x \in \{0,\dots,n-1\}$, the line $\{(x, y, z) : y \in \Z\}$
-contains at most two points of $S$, so the horizontal slice $S_z = S \cap (\Z^2 \times \{z\})$
-satisfies $|S_z| \le 2n$. By definition of $\Fmax(n)$, at most $F$ slices attain equality
-$|S_z| = 2n$; every one of the remaining at least $n - F$ slices satisfies $|S_z| \le 2n - 1$.
-Summing over all $n$ heights gives
-\[
-|S| = \sum_{z=0}^{n-1} |S_z| \le 2n F + (2n - 1)(n - F) = 2n^2 - (n - F). \qedhere
-\]
-\end{proof}
-
-\begin{lemma}[Affine Invariance of Forbidden Height Patterns]\label{lem:affine}
-Let $p_0, p_1, p_2 \in \Z^2$ and let $z_0 < z_1 < z_2$ be integers. Put
-$g = \gcd(z_1 - z_0, z_2 - z_1)$, $a = (z_1 - z_0)/g$, and $b = (z_2 - z_1)/g$.
-Then $(p_0, z_0)$, $(p_1, z_1)$, and $(p_2, z_2)$ are collinear in $\R^3$ if and only if
-\begin{equation}\label{eq:ratio}
-(a + b)\, p_1 = b\, p_0 + a\, p_2.
-\end{equation}
-Condition~\eqref{eq:ratio} is invariant under all affine maps $z \mapsto t + c z$ with
-$t \in \Z$, $c \in \Z_{\ge 1}$, and under reflections $z \mapsto t - c z$ (which swap
-$a \leftrightarrow b$ and reverse $(p_0, p_2)$). Consequently, if a normalized pattern
-$P = (0, h_1, \dots, h_{m-1})$ with $0 < h_1 < \dots < h_{m-1}$ and
-$\gcd(h_1,\dots,h_{m-1}) = 1$ admits no valid layer assignment in $L(n)$, then no height
-subset $H \subseteq \{0,\dots,n-1\}$ containing any image $t + cP$ or $t + c(h_{m-1} - P)$
-($c \ge 1$) can simultaneously support $|H|$ full layers in $L(n)$.
-\end{lemma}
-
-\begin{proof}
-Because $z_1 - z_0 = ga > 0$ and $z_2 - z_0 = g(a+b) > 0$, the vectors
-$v_1 = (p_1 - p_0, ga)$ and $v_2 = (p_2 - p_0, g(a+b))$ are linearly dependent if and only if
-$(a+b)(p_1 - p_0) = a(p_2 - p_0)$, which rearranges to $(a+b)p_1 = b p_0 + a p_2$.
-In particular, vertical collinearity $p_0 = p_1 = p_2$ is captured whenever $p_0 = p_2$.
-Scaling differences by $c \ge 1$ multiplies $\gcd$ by $c$, leaving the reduced pair $(a,b)$
-unchanged; translation leaves differences unchanged; and reflection $z \mapsto t - cz$
-maps $(z_0, z_1, z_2)$ to $(t-cz_2 < t-cz_1 < t-cz_0)$ with reduced ratio $(b,a)$, turning
-$(a+b)p_1 = bp_0 + ap_2$ into $(b+a)p_1 = ap_2 + bp_0$, the identical constraint.
-\end{proof}
-
-\begin{theorem}[Exact $\Fmax(n)$ and Single-Axis Full-Layer Barrier for $n = 8,\dots,12$]\label{thm:ub}
-For $n \in \{8,9,10,11,12\}$, the exact maximum numbers of simultaneously realizable full
-$2n$-point planar layers and the resulting sharpest single-axis full-layer ceilings
+\begin{theorem}[Exact $\Fmax(n)$ for $n = 8,\dots,13$]\label{thm:ub}
+For every $n \in \{8,9,10,11,12,13\}$, the exact maximum number of simultaneously realizable
+full $2n$-point parallel layers and the resulting sharpest single-axis full-layer ceiling
 $2n^2 - (n - \Fmax(n))$ are given in Table~\ref{tab:ub}. Specifically,
 \[
-\Fmax(8)=4,\quad \Fmax(9)=4,\quad \Fmax(10)=5,\quad \Fmax(11)=5,\quad \Fmax(12)=5,
+\Fmax(8)=4,\quad \Fmax(9)=4,\quad \Fmax(10)=5,\quad \Fmax(11)=5,\quad \Fmax(12)=5,\quad \Fmax(13)=6,
 \]
-yielding the single-axis ceilings $124, 157, 195, 236, 281$, none of which can be improved
-using single-axis full-layer exclusion alone.
+yielding the sharp single-axis ceilings $124, 157, 195, 236, 281, 331$.
 \end{theorem}
 
 \begin{table}[htbp]
 \centering
-\caption{Exact planar-layer packing numbers $\Fmax(n)$, resulting single-axis full-layer
-ceilings $2n^2 - (n - \Fmax(n))$, and comparison with tighter December~2026 upper bounds on
-$a(n)$. Columns $|t_{1:1}|$ and $|t_{1:2}|$ report total compatible ordered layer triples with
-reduced height ratios $1{:}1$ and $1{:}2$ (without $D_4$ reduction).}
+\caption{Exact planar-layer packing numbers $\Fmax(n)$, single-axis ceilings
+$2n^2 - (n - \Fmax(n))$, and comparison with best known upper bounds on $a(n)$. Columns
+$|t_{1:1}|$ and $|t_{1:2}|$ report total compatible ordered layer triples with reduced ratios
+$1{:}1$ and $1{:}2$ (without $D_4$ reduction).}
 \label{tab:ub}
 \footnotesize
-\setlength{\tabcolsep}{3.6pt}
+\setlength{\tabcolsep}{3.0pt}
 \begin{tabular}{@{}rrrrrrrlrl@{}}
 \toprule
-$n$ & $|L(n)|$ & $D_4$ & $|t_{1:1}|$ & $|t_{1:2}|$ & $\Fmax(n)$ & Ceiling & Best Published $a(n)\le$ & Pats & Sharpness \\
+$n$ & $|L(n)|$ & $D_4$ & $|t_{1:1}|$ & $|t_{1:2}|$ & $\Fmax(n)$ & Ceiling & Best $a(n)\le$ & Pats & Sharpness \\
 \midrule
  8 &   380 &  57 &  0 &   4{,}834 & \textbf{4} & \textbf{124} & 118~\cite{lee2026} / 116~\cite{artificialzeng2026} &  1 & $[0,1,3,4]$ \\
  9 &   368 &  51 &  0 &   3{,}596 & \textbf{4} & \textbf{157} & 153~\cite{hogaku2026} / 149~\cite{artificialzeng2026} &  3 & $[0,1,3,4]$ \\
 10 & 1{,}135 & 156 & 32 &  26{,}242 & \textbf{5} & \textbf{195} & 190~\cite{artificialzeng2026,hogaku2026} & 11 & $[0,1,2,7,8]$ \\
 11 & 1{,}120 & 158 & 24 &  23{,}320 & \textbf{5} & \textbf{236} & 231~\cite{artificialzeng2026,hogaku2026} & 16 & $[0,1,3,8,10]$ \\
 12 & 4{,}348 & 566 & 26 & 456{,}046 & \textbf{5} & \textbf{281} & 276~\cite{hogaku2026} & 42 & $[0,1,2,7,11]$ \\
+13 & 3{,}622 & 499 & 92 & 145{,}428 & \textbf{6} & \textbf{331} & \textbf{325 (Thm.~\ref{thm:a13})} & 14 & $[0,1,3,8,10,11]$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{proof}[Proof outline (machine-verified)]
-For each $n \in \{8,\dots,12\}$:
-(i)~the layer universe $L(n)$ is exhaustively enumerated and certified complete
-(Section~\ref{sec:cert});
-(ii)~every normalized pattern $P$ in the minimized forbidden set listed in
-Appendix~\ref{app:pats} (73 patterns total; minimized from 1, 3, 11, 33, and 58 discovered
-patterns, respectively) admits zero compatible layer assignments in $L(n)$;
-(iii)~every subset $H \subseteq \{0,\dots,n-1\}$ of size $\Fmax(n)+1$ contains an affine or
-reflected copy of some forbidden pattern $P$, so $\Fmax(n)$ is an upper bound by
-Lemma~\ref{lem:affine}, yielding the stated ceiling by Lemma~\ref{lem:ub}; and
-(iv)~an explicit $\Fmax(n)$-layer witness of size $2n\Fmax(n)$ with exact occupancy $2n$ on
-each height in the listed sharpness set is verified to contain zero collinear triples,
-establishing exactness of $\Fmax(n)$.
-\end{proof}
-
-\begin{remark}[Structural barrier vs.\ multi-axis and near-full methods]
-At $n = 8$ and $n = 9$, no valid $1{:}1$ triple exists, so $(0,1,2)$ forbids all $3$-term
-arithmetic progressions. Because $r_3(9) = 5$ (attained by $\{0,1,3,7,8\}$ and $\{0,1,5,6,8\}$
-up to reflection), progression-only exclusion stops at $a(9) \le 158$~\cite{usta2026}.
-Adding just two non-equidistant patterns---$(0,1,3,7)$ and $(0,1,5,6,8)$---eliminates both
-$5$-element $3$-AP-free sets, dropping $\Fmax(9)$ from $5$ to $4$ and giving the ceiling~$157$.
-At $n = 10, 11, 12$, $3$-AP exclusion fails outright ($|t_{1:1}| = 32, 24, 26$), yet
-combining $(0,1,2,3)$ with compact non-equidistant $4$-, $5$-, and $6$-layer patterns lowers
-$\Fmax(n)$ to $5$ (ceilings $195, 236, 281$ vs.\ Usta's $198, 239$ and $2n^2 = 288$).
-Because each $\Fmax(n)$ is attained, pushing past $124, 157, 195, 236, 281$ requires relaxing
-the single-axis full-layer paradigm---for instance, coupling full sections across all three
-coordinate axes and classifying near-full $(2n-1)$-point layers, as in~\cite{lee2026,artificialzeng2026,hogaku2026}.
+\begin{remark}[Transition from $\Fmax=5$ to $\Fmax(13)=6$]
+At $n = 13$, the smaller layer count $|L(13)| = 3{,}622$ allows a $6$-layer configuration on
+heights $[0,1,3,8,10,11]$ ($156$ points, $\binom{156}{3} = 620{,}620$ triples, $0$ collinear),
+lifting $\Fmax(n)$ from $5$ ($n=10,11,12$) to $6$ and capping single-axis full-layer
+exclusion at $331$. Notably, only $14$ minimized forbidden patterns suffice to cover all
+$\binom{13}{7} = 1{,}716$ seven-element height subsets (compared to $42$ at $n = 12$).
+Theorem~\ref{thm:a13} breaks through this exact barrier by $6$ points via three-axis
+coupling and near-full slice analysis.
 \end{remark}
 
-\section{Verified Reference Lower-Bound Witnesses (\texorpdfstring{$n = 6,\dots,16$}{n = 6..16})}
+\section{Verified Reference Lower-Bound Witnesses (\texorpdfstring{$n = 6,\dots,16$}{n = 6..16})}\label{sec:lb}
 
-Alongside the upper-bound barrier study, we searched all $33$ conjugacy classes of subgroups
-of the cube symmetry group $B_3$ (order $48$) using exact orbit-compressed CP-SAT
-(\texttt{sym\_cpsat\_3d.py}), followed by orbit-space and unrestricted residual CP-SAT
-large-neighborhood search (\texttt{orbit\_lns\_3d.py}, \texttt{cpsat\_lns\_3d.py}). The
-densest configurations found for $n \ge 9$ concentrate in \texttt{class=27}
-($|\stab(S)| = 12$) and \texttt{class=30} ($|\stab(S)| = 24$). Table~\ref{tab:lb} summarizes
-all $11$ canonical witnesses included in the archive. We emphasize that for $n = 12,\dots,16$
-these are \textbf{reference witnesses only}, not current world records.
+For reproducibility, the archive retains $11$ symmetry-stratified CP-SAT/LNS configurations
+(in \texttt{witnesses/}, $n=6,\dots,16$; $14{,}211{,}004$ triples checked, $0$
+collinear). For $n = 12,\dots,16$, these are \textbf{reference witnesses only}, not current
+world records; stronger constructions were published in December~2026 by
+Shankar~\cite{shankar2026} and Rasmussen~\cite{rasmussen2026}. Table~\ref{tab:lb} lists them
+alongside current literature benchmarks.
 
 \begin{table}[htbp]
 \centering
-\caption{Verified reference lower-bound witnesses in \texttt{witnesses/a399138\_n\{6..16\}.json}.
-Total triples exhaustively checked via exact 3D integer cross products: $14{,}211{,}004$
-($0$ collinear).}
+\caption{Verified reference lower-bound witnesses in \texttt{witnesses/a399138\_n\{6..16\}.json}.}
 \label{tab:lb}
 \scriptsize
-\setlength{\tabcolsep}{2.6pt}
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}rrrrrll@{}}
 \toprule
 $n$ & $M$ & $M/n^2$ & $|\stab|$ & Triples & Status vs.\ Dec 2026 & Axis profile ($x{=}y{=}z$ if sym.) \\
@@ -309,82 +377,84 @@ $n$ & $M$ & $M/n^2$ & $|\stab|$ & Triples & Status vs.\ Dec 2026 & Axis profile 
 \footnotesize $^*$Asymmetric witness ($n=8$): $x=[12,13,11,9,11,12,14,12]$, $y=[14,12,12,10,8,12,14,12]$, $z=[12,13,12,11,9,12,13,12]$.
 \end{table}
 
-\section{Verification Chain and Lean~4.37.1 Formalization}\label{sec:cert}
+\section{Independent Verification and Lean~4.37.1 Formalization}\label{sec:cert}
 
-Every claim in this paper reduces to finite, exact-integer computations verifiable without
-trusting any heuristic solver, AI output, or symmetry-reduction shortcut:
+Every mathematical and computational component is audited without trusting any heuristic
+search or AI-generated output:
 
 \begin{enumerate}
-\item \textbf{Completeness of planar layer sets $L(n)$ (\texttt{upper\_bounds/completeness\_cert.json}).}
-  Every listed layer passes exhaustive 2D integer cross-product checks over all $\binom{2n}{3}$
-  triples and exact $D_4$ orbit counting in \texttt{verify\_upper\_bounds.py}. Completeness is
-  backed by two independent mechanisms:
+\item \textbf{Completeness of $L(8),\dots,L(13)$.}
+  Every layer passes exhaustive 2D integer cross-product checks and $D_4$ orbit counting in
+  \texttt{verify\_\allowbreak upper\_\allowbreak bounds.py}; certificates are stored in
+  \texttt{upper\_\allowbreak bounds/\allowbreak completeness\_\allowbreak cert.json}.
+  Completeness for $n = 8,9,10$ is backed by Kissat SAT blocking-clause UNSAT checks
+  (\texttt{certify\_\allowbreak 2d\_\allowbreak completeness.py}: $1$-shot for $n=8,9$,
+  $45$-shard row-$0$ partition for $n=10$). In addition, our independent column-axis MRV
+  enumerator \texttt{indep\_\allowbreak enum\_\allowbreak col\_\allowbreak 2d.cpp}, using a
+  $32$-byte column-packed \texttt{ColMask} bitboard built directly from the exact 2D cross
+  product $(r_2-r_1)(c_3-c_1) = (c_2-c_1)(r_3-r_1)$ with zero \texttt{gcd}, zero $D_4$
+  symmetry, and exhaustive cross-product post-checks, runs live in CI for $n = 8,9,10,11$
+  ($n=11$: $9.13\,\text{s}$), matches $L(12)$ ($4{,}348$ layers, $566$ orbits,
+  $109.28\,\text{s}$), and certifies $L(13)$ across $4$ disjoint column-$0$ shards
+  ($309 + 793 + 1{,}916 + 604 = 3{,}622$ unique layers, $499$ $D_4$ orbits,
+  $0$ invalid layers, $1{,}023.915\,\text{s}$ total), matching \textsc{OEIS} \texttt{A000755}
+  and \texttt{A000769}.
+
+\item \textbf{Symmetry-free verification of all $87$ forbidden patterns and $6$ controls.}
+  Standalone \texttt{verify\_ub\_patterns.cpp} (zero shared code, zero $D_4$ reduction)
+  independently confirms $0$ solutions for all $87/87$ patterns across $n = 8,\dots,13$
+  ($n = 13$: $14/14$ forbidden, $|t_{1:1}|=92$, $|t_{1:2}|=145{,}428$, $55.10\,\text{s}$) and
+  confirms all $6/6$ sharpness height sets are feasible. \texttt{verify\_upper\_bounds.py}
+  checks all $2^n$ height subsets, per-height $z$-layer occupancies, and negative tests;
+  \texttt{verify\_all.py} verifies all $11$ reference witnesses ($14{,}211{,}004$ triples).
+
+\item \textbf{Multi-layer audit of \texttt{three\_axis\_ub.cpp} ($a(13) \le 325$).}
   \begin{itemize}
-  \item \emph{Kissat SAT UNSAT proofs ($n = 8, 9, 10$):} \texttt{certify\_2d\_completeness.py}
-    (included in the repository root with a portable \texttt{--kissat} flag) blocks all members
-    of $L(n)$ in the exact CNF encoding of $2n$-point 2D NTIL configurations and verifies
-    \textsc{UNSAT}, with unblocked positive controls returning members of $L(n)$:
-    $n=8$ ($192$ vars, $1{,}736$ clauses, $1$ shot, $2.611\,\text{s}$),
-    $n=9$ ($243$ vars, $2{,}955$ clauses, $1$ shot, $26.067\,\text{s}$), and
-    $n=10$ ($300$ vars, $4{,}748$ clauses, $45$-shard row-$0$ partition, $184.461\,\text{s}$).
-    \emph{Scope note:} \texttt{verify\_upper\_bounds.py} validates the recorded JSON summary
-    rather than re-running Kissat or verifying DRAT/LRAT proof logs; therefore GitHub Actions CI
-    also executes \texttt{indep\_enum\_col\_2d.cpp} live for $n = 8, 9, 10$.
-  \item \emph{Independent column-axis C++20 enumeration ($n = 8,\dots,12$):}
-    \texttt{indep\_enum\_col\_2d.cpp} performs column-by-column DFS using dynamic
-    \texttt{std::gcd} integer ray-stepping into per-column forbidden-row bitmasks (no
-    precomputed line-mask table), followed by exhaustive 2D integer cross-product
-    post-verification of every enumerated layer. It runs live in CI for $n = 8, 9, 10$ and
-    reproduces exact $1$-to-$1$ set equality with $L(11)$ ($1{,}120$ layers, $158$ $D_4$ orbits,
-    $33.233\,\text{s}$) and $L(12)$ ($4{,}348$ layers, $566$ $D_4$ orbits, $314.973\,\text{s}$),
-    matching OEIS~\texttt{A000755} and \texttt{A000769}.
+  \item \emph{Built-in selftest (\texttt{--selftest}):} All $5$ checks pass ($n=2$ survival,
+    $n=9$ 3D projection vs.\ brute force on $200$ triples, \texttt{NearFullSolver} exhaustive
+    $2n/(2n-1)/(2n-2)$ + $50$ real $n=9$ slices, $\stab_{B_3}$ exact bijections at orders
+    $6,4,48$, and full $n=9$ cross-checks with default, \texttt{--no-stab}, and
+    \texttt{--no-lfar}).
+  \item \emph{Live $n = 13$ ablations:} Boundary range $[80..84]$ with \emph{both}
+    \texttt{--no-stab} and \texttt{--no-lfar} passes ($19{,}448$ valid triples, $0$ unresolved,
+    $5.16\,\text{s}$), and mid-range $[14..28]$ with \texttt{--no-lfar} passes ($67{,}666$
+    valid triples, $0$ unresolved, $5.56\,\text{s}$). Both run alongside $n=9,10,11$ full
+    proofs and $n=13$ $[75..84]$ in GitHub Actions CI.
+  \item \emph{Independent Kissat + brute-force 3D cross-auditor
+    (\texttt{audit\_three\_axis\_kissat.py}):} Sharing zero code with
+    \texttt{three\_axis\_ub.cpp}, it verifies exact $\stab_{B_3}$ orders $(6,4,48)$ and
+    point-set bijections on $L(13)$, brute-force 3D integer cross-product agreement on
+    $12 \times 3$ axis projections plus a full $13^3$ sweep ($0$ mismatches), Kissat
+    positive ($25$-point SAT witness verified) and negative (UNSAT) controls via Sinz
+    sequential counters, $24/24$ stratified canonical $n = 13$ triples across six centers
+    $(0,0,0), (0,0,1), (0,1,1), (1,1,1), (2,3,4), (6,6,6)$, and $4/4$ distinct $(0,0,0)$
+    triples where Kissat explicitly executes the $L_{\mathrm{far}}$ two-branch split after
+    proving one base-dead slice (two single-candidate and two two-candidate far faces across
+    axes $x, y, z$; total $1$ SAT, $31$ UNSAT, $9$ trivial UNSAT, $4$ $L_{\mathrm{far}}$
+    splits, $0$ discrepancies, $18.94\,\text{s}$). Results are recorded in
+    \texttt{upper\_bounds/three\_axis\_audit\_n13.json}.
   \end{itemize}
 
-\item \textbf{Symmetry-free forbidden-pattern re-verification with positive controls.}
-  Standalone \texttt{verify\_ub\_patterns.cpp} (no code shared with the search engine and
-  \emph{zero $D_4$ symmetry reduction}) independently confirms zero compatible layer
-  assignments for all $73/73$ minimal forbidden patterns across $n=8,\dots,12$ and runs
-  positive controls confirming that each sharpness height set is feasible
-  (\texttt{CONFIRMED FEASIBLE}). For $n=8,9$, \texttt{verify\_upper\_bounds.py} also re-proves
-  every pattern directly in pure Python.
-
-\item \textbf{Exhaustive subset exclusion, witness checks, and negative tests.}
-  Every forbidden pattern is checked to be strictly increasing of length $\ge 3$ by
-  \texttt{verify\_upper\_bounds.py}, which enumerates all $2^n$ height subsets of
-  $\{0,\dots,n-1\}$ to confirm no subset of size $>\Fmax(n)$ avoids Appendix~\ref{app:pats},
-  checks exact per-height $z$-layer occupancy ($\{h : 2n \text{ for } h \in H\}$) and 3D
-  non-collinearity of all five sharpness witnesses, and verifies negative controls (sharpness height sets are not falsely
-  excluded; adding one extra point to an occupied sharpness layer is rejected).
-  \texttt{verify\_all.py} (Python~3 stdlib only) checks all $11$ reference witnesses via both
-  $O(k^2)$ canonical integer direction buckets and exhaustive $O(k^3)$ cross products
-  ($14{,}211{,}004$ triples, $0$ collinear), plus a negative test inserting $[0,0,0]$ into the
-  optimum $n=6$ set.
-
 \item \textbf{Zero-dependency Lean~4.37.1 formalization (\texttt{lean/}).}
-  A self-contained Lean~4.37.1 (\texttt{leanprover/lean4:v4.37.1}, zero Mathlib, zero
-  \texttt{sorry}, zero \texttt{sorryAx}) formalization is audited completely---every theorem
-  in every module---by \texttt{A399138/Audit.lean}. Table~\ref{tab:lean} records the trust
-  boundary. Unlike Usta~\cite{usta2026} and hogaku~\cite{hogaku2026}, which prove internal 2D
-  layer-enumeration coverage directly inside Lean (and Usta checks witnesses with pure kernel
-  \texttt{decide +kernel}), our \texttt{PatternsN8N9.lean} keeps \texttt{CompleteFullLayers}
-  as an explicit external hypothesis certified by Kissat and \texttt{indep\_enum\_col\_2d.cpp},
-  while \texttt{Witnesses.lean} uses kernel \texttt{decide} for lengths,
-  \texttt{fullHeights}, grid bounds, and strict ordering, restricting \texttt{native\_decide}
-  to the $O(k^2 \log k)$ pairwise direction check.
+  All modules build with $0$ errors, $0$ warnings, $0$ Mathlib dependencies, $0$
+  \texttt{sorry}, and $0$ \texttt{sorryAx}, audited in full by \texttt{A399138/Audit.lean}
+  (Table~\ref{tab:lean}). All $16$ core, subset-covering (\texttt{ub\_n8..ub\_n13}), and
+  three-axis reduction theorems depend \emph{only} on standard Lean~4 axioms
+  (\texttt{[propext, Classical.choice, Quot.sound]}).
 \end{enumerate}
 
 \begin{table}[htbp]
 \centering
 \caption{Lean~4.37.1 axiom audit from \texttt{lean/A399138/Audit.lean}
-(all theorems audited; $0$ errors, $0$ warnings, $0$ \texttt{sorryAx}).}
+($0$ errors, $0$ warnings, $0$ \texttt{sorryAx}).}
 \label{tab:lean}
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
 \begin{tabular}{@{}
-  >{\raggedright\arraybackslash}p{3.00cm}
-  >{\raggedright\arraybackslash}p{4.95cm}
-  >{\raggedright\arraybackslash}p{4.65cm}
-  >{\raggedright\arraybackslash}p{2.95cm}@{}}
+  >{\raggedright\arraybackslash}p{2.55cm}
+  >{\raggedright\arraybackslash}p{5.85cm}
+  >{\raggedright\arraybackslash}p{4.10cm}
+  >{\raggedright\arraybackslash}p{2.75cm}@{}}
 \toprule
 Module & Key Theorems & Axioms Used & External Assumption \\
 \midrule
@@ -393,7 +463,7 @@ Module & Key Theorems & Axioms Used & External Assumption \\
     \texttt{lemma2\_collinear\_iff\_ratio},\newline
     \texttt{lemma2\_affine\_image\_forbidden},\newline
     \texttt{noThreeInLine\_of\_checks}
-  & Pure standard axioms only:\newline
+  & Pure standard axioms:\newline
     \texttt{[propext, Classical.choice,}\newline
     \texttt{Quot.sound]}
   & None \\
@@ -401,88 +471,109 @@ Module & Key Theorems & Axioms Used & External Assumption \\
 \texttt{SubsetCover.lean}
   & \texttt{ub\_n8} ($\le 124$), \texttt{ub\_n9} ($\le 157$),\newline
     \texttt{ub\_n10} ($\le 195$), \texttt{ub\_n11} ($\le 236$),\newline
-    \texttt{ub\_n12} ($\le 281$)
+    \texttt{ub\_n12} ($\le 281$), \texttt{ub\_n13} ($\le 331$)
   & Pure standard axioms only\newline
-    (kernel \texttt{decide}; no \texttt{native\_decide})
+    (kernel \texttt{decide}; zero \texttt{native\_decide})
   & Forbidden pattern list \texttt{pats\{n\}} \\
+\addlinespace[4pt]
+\texttt{ThreeAxis.lean}
+  & \texttt{b3\_isometry\_preserves\_NoThreeInLine},\newline
+    \texttt{exists\_full\_slices\_of\_gt\_n\_2n\_minus\_1},\newline
+    \texttt{centrality\_reduction},\newline
+    \texttt{directional\_capacity\_bound},\newline
+    \texttt{directional\_reject\_of\_excess},\newline
+    \texttt{lfar\_case\_split\_sound},\newline
+    \texttt{projection\_sound\_3d}
+  & Pure standard axioms only\newline
+    (zero \texttt{native\_decide},\newline
+    zero \texttt{sorry})
+  & None \\
 \addlinespace[4pt]
 \texttt{PatternsN8N9.lean}
   & \texttt{a8\_le\_124\_from\_L8},\newline
     \texttt{a9\_le\_157\_from\_L9},\newline
     \texttt{existsPat0134\_n9\_pos\_control}
   & Standard axioms +\newline
-    \texttt{.\_native.native\_decide.ax\_*}\newline
-    (\texttt{Mask128} soundness: pure standard)
-  & \texttt{CompleteFullLayers} for $L(8), L(9)$\newline
-    (external) \\
+    \texttt{.\_native.native\_decide.ax\_*}
+  & \texttt{CompleteFullLayers} for $L(8), L(9)$ \\
 \addlinespace[4pt]
 \texttt{Witnesses.lean}
   & \texttt{witness6..16\_len/\_valid},\newline
-    \texttt{sharp8..12\_len/\_valid},\newline
-    \texttt{sharp8..12\_fullHeights}
-  & \texttt{\_len}, \texttt{\_fullHeights}, bounds, ordering: kernel \texttt{decide};\newline
-    pair check: \texttt{.\_native.native\_decide.ax\_*}
+    \texttt{sharp8..13\_len/\_valid},\newline
+    \texttt{sharp8..13\_fullHeights}
+  & \texttt{\_len}, \texttt{\_fullHeights}, bounds, order: no/kernel axioms;\newline
+    pair check: \texttt{native\_decide}
   & None \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+\begin{remark}[Honest trust-boundary comparison]
+Unlike Usta~\cite{usta2026} (equidistant bounds $n=9..11$) and hogaku~\cite{hogaku2026}
+($a(12) \le 276$), which formalize internal 2D enumeration coverage and finite search inside
+Lean itself, our formalization proves all mathematical reduction theorems in pure-kernel
+Lean~4.37.1 (\texttt{Defs.lean}, \texttt{SubsetCover.lean}, \texttt{ThreeAxis.lean}) while
+leaving the finite $n = 13$ exhaustive triple search in \texttt{three\_axis\_ub.cpp}
+($1{,}055\,\text{s}$), cross-audited externally by \texttt{indep\_enum\_col\_2d.cpp},
+\texttt{verify\_ub\_patterns.cpp}, live ablations, and \texttt{audit\_three\_axis\_kissat.py}.
+\end{remark}
+
 \section{Provenance and Reproducibility}
 
-Following the transparency norms of recent OEIS~\texttt{A399138}
-works~\cite{kudriashov2026,lee2026,usta2026,hogaku2026}, we explicitly disclose AI assistance:
-the human contributor selected the problem direction, mandated zero-floating-point arithmetic,
-independent verification, and the strict audit that uncovered the December~2026 GitHub prior
-art, and approved the \texttt{v1.1.0} revision; an AI coding agent (Antigravity / Gemini)
-implemented the search, exclusion, verification, and Lean~4 modules, executed the
-computations, performed the corrected literature survey, and drafted this manuscript. No result
-relies on trusting AI outputs: every claim reduces to the standalone checks below, executed
-from the repository root (and continuously verified on GitHub Actions CI):
+In line with recent \textsc{OEIS}~\texttt{A399138} literature~\cite{kudriashov2026,lee2026,usta2026,hogaku2026},
+we disclose AI assistance explicitly: the human contributor selected the problem direction,
+approved Route~C after the \texttt{v1.1.0} audit, and mandated zero-floating-point
+verification and Lean~4 formalization; an AI coding agent (Antigravity / Gemini) designed and
+implemented the C++20/Python solvers, verifiers, and Lean~4 modules, executed the
+computations, performed the literature check, and drafted this manuscript. No claim relies on
+trusting AI outputs: every check below runs deterministically from the repository root (and
+on GitHub Actions CI for core checks):
+{\small
 \begin{verbatim}
 sha256sum -c SHA256SUMS.txt
 python3 verify_all.py
 python3 verify_upper_bounds.py
 g++ -O3 -std=c++20 -fopenmp verify_ub_patterns.cpp -o /tmp/verify_ub_patterns
 /tmp/verify_ub_patterns ./upper_bounds
-g++ -O3 -std=c++20 -fopenmp indep_enum_col_2d.cpp -o /tmp/indep_enum_col_2d
-/tmp/indep_enum_col_2d 8 ./upper_bounds/layers_n8.txt
-/tmp/indep_enum_col_2d 9 ./upper_bounds/layers_n9.txt
-/tmp/indep_enum_col_2d 10 ./upper_bounds/layers_n10.txt
-(cd lean && lake build)
+g++ -O3 -std=c++20 -fopenmp -march=native indep_enum_col_2d.cpp -o /tmp/indep_enum_col_2d
+/tmp/indep_enum_col_2d 13 ./upper_bounds/layers_n13.txt   # or 4 shards
+g++ -O3 -std=c++20 -fopenmp -march=native three_axis_ub.cpp -o /tmp/three_axis_ub
+/tmp/three_axis_ub --selftest
+/tmp/three_axis_ub --n 13 --layers ./upper_bounds/layers_n13.txt
+python3 audit_three_axis_kissat.py --kissat /path/to/kissat
+(cd lean && lake build && lake env lean A399138/Audit.lean)
 \end{verbatim}
-Optional independent re-enumeration of $L(11)$ and $L(12)$ uses \texttt{indep\_enum\_col\_2d},
-and Kissat replay for $n = 8,9,10$ uses \texttt{certify\_2d\_completeness.py --kissat ...}.
-
+}
 
 \appendix
-\section{Complete List of Minimal Forbidden Patterns (\texorpdfstring{$n = 8,\dots,12$}{n = 8..12})}\label{app:pats}
+\section{Complete List of Minimal Forbidden Patterns (\texorpdfstring{$n = 8,\dots,13$}{n = 8..13})}\label{app:pats}
 
 {\raggedright
-All $73$ normalized patterns below are reproduced verbatim from
-\texttt{upper\_bounds/ub\_report\_n\{8..12\}.json}. Each excludes all its translated,
+All $87$ normalized patterns below are reproduced verbatim from
+\texttt{upper\_bounds/ub\_report\_n\{8..13\}.json}. Each excludes all its translated,
 positively scaled, and reflected copies by Lemma~\ref{lem:affine}.
 
 \smallskip
-\noindent\textbf{$n = 8$ (1 pattern; $\Fmax(8) = 4$, $a(8) \le 124$):}\\
+\noindent\textbf{$n = 8$ (1 pattern; $\Fmax(8) = 4$, ceiling $124$):}\\
 {\small $(0,1,2)$.}
 
 \smallskip
-\noindent\textbf{$n = 9$ (3 patterns; $\Fmax(9) = 4$, $a(9) \le 157$):}\\
+\noindent\textbf{$n = 9$ (3 patterns; $\Fmax(9) = 4$, ceiling $157$):}\\
 {\small $(0,1,2)$, $(0,1,3,7)$, $(0,1,5,6,8)$.}
 
 \smallskip
-\noindent\textbf{$n = 10$ (11 patterns; $\Fmax(10) = 5$, $a(10) \le 195$):}\\
+\noindent\textbf{$n = 10$ (11 patterns; $\Fmax(10) = 5$, ceiling $195$):}\\
 {\small $(0,1,2,3)$, $(0,1,2,4)$, $(0,1,2,5)$, $(0,1,3,5)$, $(0,1,2,6)$, $(0,1,3,6)$,
 $(0,1,2,7,8,9)$, $(0,1,3,4,7,8)$, $(0,1,3,4,7,9)$, $(0,1,3,4,8,9)$, $(0,1,4,5,8,9)$.}
 
 \smallskip
-\noindent\textbf{$n = 11$ (16 patterns; $\Fmax(11) = 5$, $a(11) \le 236$):}\\
+\noindent\textbf{$n = 11$ (16 patterns; $\Fmax(11) = 5$, ceiling $236$):}\\
 {\small $(0,1,2,3)$, $(0,1,2,4)$, $(0,1,2,5)$, $(0,1,3,5)$, $(0,1,3,6)$, $(0,2,3,6)$,
 $(0,1,4,5,8,9)$, $(0,1,4,5,9,10)$, $(0,1,4,6,9,10)$, $(0,2,3,7,8,10)$, $(0,1,2,7,8)$,
 $(0,1,2,7,9)$, $(0,1,2,8,9)$, $(0,1,3,4,9)$, $(0,1,3,7,8)$, $(0,1,3,7,9)$.}
 
 \smallskip
-\noindent\textbf{$n = 12$ (42 patterns; $\Fmax(12) = 5$, $a(12) \le 281$):}\\
+\noindent\textbf{$n = 12$ (42 patterns; $\Fmax(12) = 5$, ceiling $281$):}\\
 {\small $(0,1,2,3)$, $(0,1,2,4)$, $(0,1,3,5)$, $(0,1,2,6)$, $(0,1,3,6)$, $(0,1,4,7)$,
 $(0,1,2,8,9,10)$, $(0,1,2,8,9,11)$, $(0,1,2,8,10,11)$, $(0,1,2,9,10,11)$,
 $(0,1,3,4,8,9)$, $(0,1,3,4,8,11)$, $(0,1,3,4,9,10)$, $(0,1,3,4,9,11)$,
@@ -493,6 +584,12 @@ $(0,1,5,6,10,11)$, $(0,1,5,7,8,10)$, $(0,2,3,6)$, $(0,1,6,8,9,11)$,
 $(0,2,3,5,9,11)$, $(0,2,3,7,8,10)$, $(0,2,3,7,8,11)$, $(0,2,3,8,9,11)$,
 $(0,2,4,7,9,11)$, $(0,2,5,6,9,11)$, $(0,3,4,7,8,11)$, $(0,1,2,5,7)$,
 $(0,1,2,5,10)$, $(0,1,2,7,8)$, $(0,1,2,7,9)$, $(0,1,2,7,10)$.}
+
+\smallskip
+\noindent\textbf{$n = 13$ (14 patterns; $\Fmax(13) = 6$, ceiling $331$):}\\
+{\small $(0,1,2,3)$, $(0,1,2,4)$, $(0,1,2,5)$, $(0,1,3,5)$, $(0,1,2,6)$, $(0,1,3,6)$,
+$(0,2,3,6)$, $(0,1,2,7,8)$, $(0,1,2,7,10)$, $(0,1,3,4,9)$, $(0,1,3,4,10)$,
+$(0,1,3,7,9,10,12)$, $(0,1,4,5,9,10,12)$, $(0,2,3,5,9,10,12)$.}
 \par}
 
 \begin{thebibliography}{99}

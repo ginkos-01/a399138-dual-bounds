@@ -18,20 +18,31 @@ jobs:
       - name: Verify lower-bound witnesses (n = 6..16, 14.2M triples)
         run: python3 verify_all.py
 
-      - name: Verify 2D layer sets, 2^n exclusions, completeness certs & sharpness witnesses
+      - name: Verify 2D layer sets, 2^n exclusions, completeness certs & sharpness witnesses (n = 8..13)
         run: python3 verify_upper_bounds.py
 
-      - name: Independently re-verify all 73 forbidden patterns (C++20, no D4 symmetry)
+      - name: Independently re-verify all 87 forbidden patterns & 6 controls (C++20, no D4 symmetry)
         run: |
           g++ -O3 -std=c++20 -fopenmp verify_ub_patterns.cpp -o /tmp/verify_ub_patterns
           /tmp/verify_ub_patterns ./upper_bounds
 
-      - name: Live independent column-axis 2D layer completeness check (n = 8, 9, 10)
+      - name: Live independent column-axis 2D layer completeness check (n = 8, 9, 10, 11)
         run: |
-          g++ -O3 -std=c++20 -fopenmp indep_enum_col_2d.cpp -o /tmp/indep_enum_col_2d
+          g++ -O3 -std=c++20 -Wall -Wextra -fopenmp -march=native indep_enum_col_2d.cpp -o /tmp/indep_enum_col_2d
           /tmp/indep_enum_col_2d 8 ./upper_bounds/layers_n8.txt
           /tmp/indep_enum_col_2d 9 ./upper_bounds/layers_n9.txt
           /tmp/indep_enum_col_2d 10 ./upper_bounds/layers_n10.txt
+          /tmp/indep_enum_col_2d 11 ./upper_bounds/layers_n11.txt
+
+      - name: Verify three_axis_ub selftest, n=9..11 full proofs, and n=13 boundary/ablation checks
+        run: |
+          g++ -O3 -std=c++20 -Wall -Wextra -fopenmp -march=native three_axis_ub.cpp -o /tmp/three_axis_ub
+          /tmp/three_axis_ub --selftest
+          /tmp/three_axis_ub --n 9 --layers ./upper_bounds/layers_n9.txt
+          /tmp/three_axis_ub --n 10 --layers ./upper_bounds/layers_n10.txt
+          /tmp/three_axis_ub --n 11 --layers ./upper_bounds/layers_n11.txt
+          /tmp/three_axis_ub --n 13 --layers ./upper_bounds/layers_n13.txt --start-idx 75 --end-idx 84
+          /tmp/three_axis_ub --n 13 --layers ./upper_bounds/layers_n13.txt --start-idx 80 --end-idx 84 --no-stab --no-lfar
 
   verify-lean4:
     name: Lean 4.37.1 Formalization & Axiom Audit
@@ -48,7 +59,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          (cd lean && lake build) 2>&1 | tee /tmp/lean_audit.log
+          (cd lean && lake build)
+          (cd lean && lake env lean A399138/Audit.lean) 2>&1 | tee /tmp/lean_audit.log
           echo "=== Verifying zero sorryAx and pure standard axioms ==="
           ! grep -q "sorryAx" /tmp/lean_audit.log
           python3 - <<'EOF'
@@ -60,13 +72,28 @@ jobs:
               if re.search(r"\bsorry\b", src):
                   raise SystemExit(f"Found non-comment sorry in {p}")
           print("No non-comment sorry found in lean/A399138/*.lean")
+
+          log = pathlib.Path("/tmp/lean_audit.log").read_text(encoding="utf-8")
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          pure = [
+              "lemma1_upper_bound",
+              "lemma2_collinear_iff_ratio",
+              "lemma2_affine_image_forbidden",
+              "ub_n8", "ub_n9", "ub_n10", "ub_n11", "ub_n12", "ub_n13",
+              "b3_isometry_preserves_NoThreeInLine",
+              "exists_full_slices_of_gt_n_2n_minus_1",
+              "centrality_reduction",
+              "directional_capacity_bound",
+              "directional_reject_of_excess",
+              "lfar_case_split_sound",
+              "projection_sound_3d",
+          ]
+          for thm in pure:
+              m = re.search(rf"'A399138\.{thm}' depends on axioms: \[([^\]]*)\]", log)
+              if not m:
+                  raise SystemExit(f"Missing axiom audit line for {thm}")
+              axs = {x.strip() for x in m.group(1).split(",") if x.strip()}
+              if not axs.issubset(allowed):
+                  raise SystemExit(f"Non-standard axioms for {thm}: {axs}")
+          print(f"All {len(pure)} core, subset-covering, and three-axis theorems use pure standard axioms only.")
           EOF
-          log=/tmp/lean_audit.log
-          for thm in \
-            lemma1_upper_bound \
-            lemma2_collinear_iff_ratio \
-            lemma2_affine_image_forbidden \
-            ub_n8 ub_n9 ub_n10 ub_n11 ub_n12; do
-            grep -q "'A399138.${thm}' depends on axioms: \[propext, Classical.choice, Quot.sound\]" "$log"
-          done
-          echo "All core and subset-covering theorems use pure standard axioms only."

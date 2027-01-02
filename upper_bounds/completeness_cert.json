@@ -34,6 +34,19 @@
     "oeis_A000769_expected": 566,
     "status": "CERTIFIED_COMPLETE"
   },
+  "13": {
+    "bad_sols": 0,
+    "elapsed_s": 1023.915,
+    "exact_set_match": true,
+    "method": "independent_column_axis_exhaustive_enum_plus_oeis_A000755",
+    "n": 13,
+    "num_d4_orbits": 499,
+    "num_layers": 3622,
+    "oeis_A000755_expected": 3622,
+    "oeis_A000769_expected": 499,
+    "shards": 4,
+    "status": "CERTIFIED_COMPLETE"
+  },
   "8": {
     "base_clauses": 1736,
     "elapsed_s": 2.611,

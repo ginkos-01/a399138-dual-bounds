@@ -1,0 +1,84 @@
+[n=13] Loaded & validated 3622 layers in 0.106s
+[n=13] Loaded & validated 3622 layers; proving a(13) <= 325 (target=326, excess=1, range=16..84/84, centrality=1, stab=1, lfar=1, threads=4)
+  [16/84] (0,2,4) match=138762 skip=0 valid=6766 px=3138 py=2029 pz=1599 unres=0 near=2111/0/73 lfar=63/274 dt=0.79s t=0.79s
+  [17/84] (0,2,5) match=177970 skip=0 valid=8714 px=4490 py=2680 pz=1544 unres=0 near=2777/0/74 lfar=83/450 dt=0.95s t=1.74s
+  [18/84] (0,2,6) match=108328 skip=54164 valid=1203 px=891 py=264 pz=48 unres=0 near=135/0/0 lfar=1/2 dt=0.19s t=1.93s
+  [19/84] (0,3,3) match=170151 skip=84838 valid=5612 px=2721 py=1691 pz=1200 unres=0 near=1884/0/90 lfar=50/204 dt=0.59s t=2.52s
+  [20/84] (0,3,4) match=169778 skip=0 valid=5834 px=3201 py=1581 pz=1052 unres=0 near=1129/0/11 lfar=36/108 dt=0.65s t=3.17s
+  [21/84] (0,3,5) match=177537 skip=0 valid=5649 px=3319 py=1439 pz=891 unres=0 near=1402/0/26 lfar=45/149 dt=0.66s t=3.83s
+  [22/84] (0,3,6) match=209682 skip=104841 valid=1173 px=963 py=158 pz=52 unres=0 near=91/0/0 lfar=0/3 dt=0.20s t=4.04s
+  [23/84] (0,4,4) match=219180 skip=109067 valid=2376 px=1682 py=514 pz=180 unres=0 near=232/0/0 lfar=9/21 dt=0.28s t=4.32s
+  [24/84] (0,4,5) match=220009 skip=0 valid=3725 px=2657 py=786 pz=282 unres=0 near=365/0/1 lfar=19/45 dt=0.43s t=4.75s
+  [25/84] (0,4,6) match=250166 skip=125083 valid=739 px=677 py=61 pz=1 unres=0 near=9/0/0 lfar=0/0 dt=0.18s t=4.93s
+  [26/84] (0,5,5) match=250968 skip=125258 valid=2131 px=1621 py=319 pz=191 unres=0 near=302/0/0 lfar=10/27 dt=0.24s t=5.17s
+  [27/84] (0,5,6) match=227158 skip=113579 valid=707 px=640 py=56 pz=11 unres=0 near=19/0/0 lfar=0/0 dt=0.14s t=5.31s
+  [28/84] (0,6,6) match=186212 skip=162860 valid=74 px=73 py=1 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.04s t=5.35s
+    .. (1,1,1) 26/78 (33%) t=12.7s
+    .. (1,1,1) 32/78 (41%) t=14.5s
+    .. (1,1,1) 39/78 (50%) t=24.1s
+    .. (1,1,1) 47/78 (60%) t=30.3s
+    .. (1,1,1) 55/78 (70%) t=36.1s
+    .. (1,1,1) 63/78 (80%) t=41.5s
+    .. (1,1,1) 71/78 (91%) t=46.3s
+    .. (1,1,1) 78/78 (100%) t=53.2s
+  [29/84] (1,1,1) match=183483 skip=122388 valid=20780 px=7237 py=7014 pz=6529 unres=0 near=93263/309/72204 lfar=60/16489 dt=53.24s t=58.58s
+    .. (1,1,2) 66/78 (84%) t=10.2s
+    .. (1,1,2) 71/78 (91%) t=10.7s
+    .. (1,1,2) 78/78 (100%) t=12.1s
+  [30/84] (1,1,2) match=149401 skip=1277 valid=31574 px=8320 py=7713 pz=15541 unres=0 near=57410/39/28578 lfar=257/12040 dt=12.12s t=70.71s
+  [31/84] (1,1,3) match=128190 skip=1211 valid=22306 px=7552 py=6241 pz=8513 unres=0 near=32626/13/13423 lfar=214/6135 dt=5.84s t=76.54s
+  [32/84] (1,1,4) match=91121 skip=783 valid=11249 px=3701 py=2746 pz=4802 unres=0 near=11627/7/3006 lfar=124/2095 dt=2.05s t=78.59s
+  [33/84] (1,1,5) match=90382 skip=790 valid=12228 px=5065 py=4047 pz=3116 unres=0 near=15228/6/4908 lfar=99/2793 dt=2.74s t=81.33s
+  [34/84] (1,1,6) match=56958 skip=28723 valid=2509 px=1292 py=988 pz=229 unres=0 near=1780/0/185 lfar=13/105 dt=0.36s t=81.69s
+  [35/84] (1,2,2) match=349946 skip=174311 valid=23291 px=5501 py=9464 pz=8326 unres=0 near=20299/4/3475 lfar=271/2741 dt=3.28s t=84.97s
+  [36/84] (1,2,3) match=288337 skip=0 valid=28271 px=8734 py=10927 pz=8610 unres=0 near=22092/1/3371 lfar=287/2676 dt=4.11s t=89.08s
+  [37/84] (1,2,4) match=207641 skip=0 valid=14359 px=4542 py=5098 pz=4719 unres=0 near=8598/0/806 lfar=120/930 dt=1.73s t=90.81s
+  [38/84] (1,2,5) match=200978 skip=0 valid=15821 px=5963 py=6439 pz=3419 unres=0 near=10756/2/1128 lfar=100/991 dt=2.08s t=92.90s
+  [39/84] (1,2,6) match=135064 skip=67532 valid=2792 px=1569 py=1002 pz=221 unres=0 near=961/0/25 lfar=7/22 dt=0.34s t=93.24s
+  [40/84] (1,3,3) match=347429 skip=173385 valid=14581 px=6273 py=4397 pz=3911 unres=0 near=9709/0/1210 lfar=131/967 dt=1.75s t=94.98s
+  [41/84] (1,3,4) match=230327 skip=0 valid=12619 px=4998 py=3464 pz=4157 unres=0 near=5948/0/369 lfar=114/601 dt=1.40s t=96.39s
+  [42/84] (1,3,5) match=230986 skip=0 valid=13810 px=6538 py=4210 pz=3062 unres=0 near=8230/0/694 lfar=83/695 dt=1.65s t=98.04s
+  [43/84] (1,3,6) match=243768 skip=121884 valid=2923 px=1855 py=799 pz=269 unres=0 near=825/0/3 lfar=8/25 dt=0.37s t=98.40s
+  [44/84] (1,4,4) match=230896 skip=114957 valid=4308 px=2058 py=1387 pz=863 unres=0 near=1378/0/41 lfar=35/140 dt=0.44s t=98.84s
+  [45/84] (1,4,5) match=218007 skip=0 valid=8256 px=4077 py=2861 pz=1318 unres=0 near=3148/0/95 lfar=65/286 dt=0.96s t=99.80s
+  [46/84] (1,4,6) match=216562 skip=108281 valid=1569 px=1162 py=334 pz=73 unres=0 near=200/0/0 lfar=5/13 dt=0.26s t=100.07s
+  [47/84] (1,5,5) match=214658 skip=106967 valid=4444 px=2336 py=1182 pz=926 unres=0 near=2251/0/105 lfar=35/161 dt=0.55s t=100.62s
+  [48/84] (1,5,6) match=166606 skip=83303 valid=1463 px=1070 py=269 pz=124 unres=0 near=291/0/1 lfar=1/11 dt=0.24s t=100.86s
+  [49/84] (1,6,6) match=167348 skip=146277 valid=221 px=190 py=19 pz=12 unres=0 near=17/0/0 lfar=0/0 dt=0.05s t=100.91s
+  [50/84] (2,2,2) match=202023 skip=134840 valid=5527 px=2593 py=1727 pz=1207 unres=0 near=2447/1/104 lfar=27/137 dt=0.56s t=101.47s
+  [51/84] (2,2,3) match=167158 skip=1346 valid=8310 px=4086 py=2672 pz=1552 unres=0 near=3239/0/117 lfar=38/195 dt=0.89s t=102.36s
+  [52/84] (2,2,4) match=137026 skip=1240 valid=4816 px=2682 py=1232 pz=902 unres=0 near=1278/0/31 lfar=19/83 dt=0.56s t=102.93s
+  [53/84] (2,2,5) match=150666 skip=1185 valid=6111 px=3475 py=1756 pz=880 unres=0 near=1861/0/38 lfar=11/63 dt=0.72s t=103.65s
+  [54/84] (2,2,6) match=84455 skip=42690 valid=928 px=701 py=190 pz=37 unres=0 near=122/0/5 lfar=0/2 dt=0.17s t=103.82s
+  [55/84] (2,3,3) match=391279 skip=195118 valid=9064 px=5122 py=2372 pz=1570 unres=0 near=2879/0/68 lfar=39/145 dt=0.96s t=104.78s
+  [56/84] (2,3,4) match=289622 skip=0 valid=7597 px=4548 py=1855 pz=1194 unres=0 near=1451/0/18 lfar=32/100 dt=1.00s t=105.79s
+  [57/84] (2,3,5) match=292660 skip=0 valid=9044 px=5423 py=2326 pz=1295 unres=0 near=2529/0/49 lfar=24/85 dt=1.26s t=107.04s
+  [58/84] (2,3,6) match=222712 skip=111356 valid=1534 px=1220 py=251 pz=63 unres=0 near=137/0/0 lfar=0/1 dt=0.35s t=107.40s
+  [59/84] (2,4,4) match=318005 skip=158479 valid=2632 px=1719 py=673 pz=240 unres=0 near=319/0/1 lfar=6/20 dt=0.39s t=107.78s
+  [60/84] (2,4,5) match=311681 skip=0 valid=5302 px=3524 py=1358 pz=420 unres=0 near=781/0/4 lfar=14/36 dt=0.74s t=108.52s
+  [61/84] (2,4,6) match=299040 skip=149520 valid=969 px=845 py=112 pz=12 unres=0 near=23/0/0 lfar=0/0 dt=0.31s t=108.84s
+  [62/84] (2,5,5) match=323896 skip=161411 valid=2900 px=1873 py=656 pz=371 unres=0 near=703/0/5 lfar=5/20 dt=0.47s t=109.31s
+  [63/84] (2,5,6) match=264274 skip=132137 valid=1011 px=862 py=118 pz=31 unres=0 near=51/0/0 lfar=0/0 dt=0.34s t=109.65s
+  [64/84] (2,6,6) match=354412 skip=309863 valid=159 px=151 py=7 pz=1 unres=0 near=3/0/0 lfar=0/0 dt=0.08s t=109.74s
+  [65/84] (3,3,3) match=324445 skip=216892 valid=4542 px=2684 py=1034 pz=824 unres=0 near=1188/0/36 lfar=32/83 dt=0.49s t=110.23s
+  [66/84] (3,3,4) match=191511 skip=2312 valid=4484 px=2921 py=886 pz=677 unres=0 near=574/0/1 lfar=19/67 dt=0.60s t=110.83s
+  [67/84] (3,3,5) match=180597 skip=2428 valid=4433 px=2589 py=1106 pz=738 unres=0 near=1077/0/26 lfar=16/51 dt=0.63s t=111.46s
+  [68/84] (3,3,6) match=160794 skip=81560 valid=1029 px=827 py=143 pz=59 unres=0 near=63/0/0 lfar=1/1 dt=0.24s t=111.70s
+  [69/84] (3,4,4) match=358924 skip=178971 valid=2346 px=1802 py=415 pz=129 unres=0 near=165/0/0 lfar=6/11 dt=0.42s t=112.12s
+  [70/84] (3,4,5) match=325507 skip=0 valid=4921 px=3282 py=1264 pz=375 unres=0 near=552/0/1 lfar=14/33 dt=0.88s t=113.00s
+  [71/84] (3,4,6) match=366274 skip=183137 valid=976 px=887 py=77 pz=12 unres=0 near=9/0/0 lfar=1/1 dt=0.38s t=113.38s
+  [72/84] (3,5,5) match=304774 skip=151800 valid=2819 px=1735 py=662 pz=422 unres=0 near=581/0/8 lfar=8/20 dt=0.47s t=113.85s
+  [73/84] (3,5,6) match=339208 skip=169604 valid=1206 px=1046 py=122 pz=38 unres=0 near=57/0/0 lfar=2/3 dt=0.39s t=114.24s
+  [74/84] (3,6,6) match=507488 skip=443697 valid=198 px=190 py=8 pz=0 unres=0 near=2/0/0 lfar=0/0 dt=0.12s t=114.36s
+  [75/84] (4,4,4) match=245507 skip=164075 valid=833 px=721 py=86 pz=26 unres=0 near=37/0/0 lfar=5/6 dt=0.22s t=114.58s
+  [76/84] (4,4,5) match=199525 skip=2087 valid=1725 px=1379 py=255 pz=91 unres=0 near=105/0/0 lfar=3/9 dt=0.52s t=115.10s
+  [77/84] (4,4,6) match=284881 skip=143553 valid=391 px=382 py=9 pz=0 unres=0 near=3/0/0 lfar=0/0 dt=0.26s t=115.36s
+  [78/84] (4,5,5) match=385385 skip=191948 valid=2092 px=1686 py=287 pz=119 unres=0 near=179/0/0 lfar=1/7 dt=0.55s t=115.91s
+  [79/84] (4,5,6) match=517606 skip=258803 valid=774 px=741 py=29 pz=4 unres=0 near=8/0/0 lfar=0/0 dt=0.56s t=116.48s
+  [80/84] (4,6,6) match=1324512 skip=1158490 valid=195 px=194 py=1 pz=0 unres=0 near=0/0/0 lfar=1/1 dt=0.20s t=116.68s
+  [81/84] (5,5,5) match=179178 skip=119163 valid=840 px=573 py=167 pz=100 unres=0 near=145/0/0 lfar=3/7 dt=0.22s t=116.90s
+  [82/84] (5,5,6) match=247286 skip=124107 valid=523 px=451 py=56 pz=16 unres=0 near=18/0/0 lfar=0/0 dt=0.30s t=117.20s
+  [83/84] (5,6,6) match=808232 skip=706708 valid=184 px=177 py=7 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.20s t=117.40s
+  [84/84] (6,6,6) match=1703162 skip=1621082 valid=410 px=408 py=2 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.12s t=117.52s
+[SUMMARY n=13 range=16..84/84] matched=19417694 sym_skipped=9451361 valid=394902 pruned_x=179605 pruned_y=116101 pruned_z=99196 near_calls=339679 near_pass=382 near_deferred=134414 lfar_instant=2672/52386 unresolved=0 total_s=117.516
+PASS_RANGE 16..84/84 a(13) <= 325

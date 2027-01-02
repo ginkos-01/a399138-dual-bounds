@@ -1,0 +1,39 @@
+[n=9] Loaded & validated 368 layers in 0.002s
+[n=9] Loaded & validated 368 layers; proving a(9) <= 153 (target=154, excess=1, centrality=1, stab=1, lfar=1, threads=4)
+  [1/35] (0,0,0) match=6508 skip=4354 valid=2154 px=1241 py=569 pz=344 unres=0 near=735/25/8 lfar=655/2098 dt=0.10s t=0.10s
+  [2/35] (0,0,1) match=3050 skip=82 valid=1345 px=722 py=344 pz=279 unres=0 near=228/2/0 lfar=188/521 dt=0.06s t=0.16s
+  [3/35] (0,0,2) match=1043 skip=60 valid=265 px=224 py=31 pz=10 unres=0 near=7/0/0 lfar=5/10 dt=0.02s t=0.18s
+  [4/35] (0,0,3) match=2813 skip=198 valid=827 px=793 py=33 pz=1 unres=0 near=1/0/0 lfar=5/6 dt=0.04s t=0.22s
+  [5/35] (0,0,4) match=148 skip=84 valid=13 px=13 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.02s t=0.24s
+  [6/35] (0,1,1) match=3631 skip=1793 valid=826 px=565 py=202 pz=59 unres=0 near=56/1/0 lfar=39/90 dt=0.04s t=0.28s
+  [7/35] (0,1,2) match=1900 skip=0 valid=413 px=378 py=34 pz=1 unres=0 near=3/0/0 lfar=5/8 dt=0.02s t=0.30s
+  [8/35] (0,1,3) match=2383 skip=0 valid=483 px=451 py=26 pz=6 unres=0 near=5/0/0 lfar=4/6 dt=0.02s t=0.33s
+  [9/35] (0,1,4) match=546 skip=273 valid=33 px=33 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.01s t=0.34s
+  [10/35] (0,2,2) match=1798 skip=871 valid=79 px=77 py=2 pz=0 unres=0 near=1/0/0 lfar=0/0 dt=0.02s t=0.36s
+  [11/35] (0,2,3) match=1674 skip=0 valid=114 px=114 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.01s t=0.38s
+  [12/35] (0,2,4) match=1820 skip=910 valid=44 px=44 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.02s t=0.40s
+  [13/35] (0,3,3) match=12712 skip=6337 valid=228 px=228 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.02s t=0.42s
+  [14/35] (0,3,4) match=1080 skip=540 valid=7 px=7 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.01s t=0.44s
+  [15/35] (0,4,4) match=544 skip=473 valid=3 px=3 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.02s t=0.46s
+  [16/35] (1,1,1) match=2514 skip=1675 valid=358 px=295 py=43 pz=20 unres=0 near=25/0/0 lfar=15/32 dt=0.02s t=0.48s
+  [17/35] (1,1,2) match=1960 skip=89 valid=445 px=417 py=26 pz=2 unres=0 near=2/0/0 lfar=3/4 dt=0.02s t=0.51s
+  [18/35] (1,1,3) match=849 skip=39 valid=250 px=224 py=20 pz=6 unres=0 near=4/1/0 lfar=4/4 dt=0.02s t=0.53s
+  [19/35] (1,1,4) match=878 skip=461 valid=61 px=61 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.01s t=0.54s
+  [20/35] (1,2,2) match=4478 skip=2197 valid=241 px=238 py=3 pz=0 unres=0 near=0/0/0 lfar=1/1 dt=0.02s t=0.57s
+  [21/35] (1,2,3) match=2420 skip=0 valid=229 px=229 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.02s t=0.59s
+  [22/35] (1,2,4) match=3308 skip=1654 valid=52 px=52 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.01s t=0.60s
+  [23/35] (1,3,3) match=3724 skip=1841 valid=205 px=203 py=2 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.02s t=0.63s
+  [24/35] (1,3,4) match=1990 skip=995 valid=44 px=44 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.01s t=0.64s
+  [25/35] (1,4,4) match=3484 skip=3037 valid=22 px=22 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.02s t=0.66s
+  [26/35] (2,2,2) match=3985 skip=2677 valid=113 px=113 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.02s t=0.69s
+  [27/35] (2,2,3) match=2014 skip=117 valid=94 px=93 py=0 pz=1 unres=0 near=0/0/0 lfar=0/0 dt=0.02s t=0.71s
+  [28/35] (2,2,4) match=3000 skip=1583 valid=14 px=14 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.01s t=0.72s
+  [29/35] (2,3,3) match=6029 skip=2969 valid=109 px=109 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.02s t=0.75s
+  [30/35] (2,3,4) match=3680 skip=1840 valid=25 px=25 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.01s t=0.76s
+  [31/35] (2,4,4) match=6916 skip=6039 valid=3 px=3 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.02s t=0.78s
+  [32/35] (3,3,3) match=45962 skip=30954 valid=102 px=102 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.02s t=0.81s
+  [33/35] (3,3,4) match=4155 skip=2192 valid=100 px=100 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.02s t=0.83s
+  [34/35] (3,4,4) match=8732 skip=7625 valid=14 px=14 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.01s t=0.84s
+  [35/35] (4,4,4) match=8648 skip=8262 valid=8 px=8 py=0 pz=0 unres=0 near=0/0/0 lfar=0/0 dt=0.02s t=0.87s
+[SUMMARY n=9] matched=160376 sym_skipped=92221 valid=9323 pruned_x=7259 pruned_y=1335 pruned_z=729 near_calls=1067 near_pass=29 near_deferred=8 lfar_instant=924/2780 unresolved=0 total_s=0.868
+PASS a(9) <= 153

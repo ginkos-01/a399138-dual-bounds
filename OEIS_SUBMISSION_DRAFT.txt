@@ -1,10 +1,10 @@
-=== OEIS A399138 Contribution Draft (v1.1.0 — Corrected Prior-Art Framing) ===
+=== OEIS A399138 Contribution Draft (v2.0.0) ===
 
-WARNING: DO NOT SUBMIT SUPERSEDED a(n) BOUNDS AS RECORDS.
+WARNING: DO NOT SUBMIT SUPERSEDED a(8..12) BOUNDS OR n=12..16 WITNESSES AS RECORDS.
 Earlier December 2026 GitHub/Zenodo publications already beat both the single-axis
-full-layer upper bounds (a(8)<=124..a(12)<=281) and the n=12..16 lower-bound witnesses
-(192, 212, 244, 268, 296). Do NOT claim any of those as best-known bounds for a(n):
-- Tighter published upper bounds (Dec 12-26, 2026):
+full-layer upper bounds for n=8..12 (124, 157, 195, 236, 281) and the n=12..16
+reference lower-bound witnesses (192, 212, 244, 268, 296):
+- Tighter published upper bounds for n=8..12 (Dec 12-26, 2026):
   a(8)<=118 (Lee) / 116 (ArtificialZeng r015);
   a(9)<=153 (hogaku) / 149 (ArtificialZeng r016);
   a(10)<=190 (ArtificialZeng r016, hogaku);
@@ -15,32 +15,35 @@ full-layer upper bounds (a(8)<=124..a(12)<=281) and the n=12..16 lower-bound wit
   a(14)>=248, a(15)>=284, a(16)>=312 (Rasmussen, no-three-in-line-cubes).
 
 Target sequence: https://oeis.org/A399138
-Only submit the structural full-layer packing result below (not superseded a(n) records).
+Submit ONLY the new upper bound a(13) <= 325 and the exact single-axis barrier F_max(8..13).
 
 --- Suggested COMMENTS ---
 
+a(13) <= 325 (first nontrivial upper bound below 2*13^2 = 338, and 6 below the exact single-axis full-layer barrier 331). Proved without symmetry assumptions on S by checking all 84 reduced full-slice height triples (b_x, b_y, b_z) with 0 <= b_x <= b_y <= b_z <= 6 across all 1,006,294 compatible layer triples in L(13)^3 (|L(13)| = A000755(13) = 3622) using three-axis coupling, exact-integer residual slice bounds, B_3 stabilizer canonicalization, and sound two-branch splits (0 unresolved triples). - KWOK Chun, Jan 2027
+
 Exact single-axis full-layer packing numbers F_max(n) (generalizing equidistant arithmetic-progression exclusion to arbitrary height subsets H in {0..n-1}):
-Let F_max(n) be the maximum number of full (2n-point, A000755) parallel planar layers that can coexist in {0..n-1}^3 with no three collinear points in R^3. Exhaustive exclusion across all 2^n height subsets (via 73 minimal forbidden patterns) together with verified F_max(n)-layer sharpness witnesses yields:
-F_max(8) = 4 (giving single-axis ceiling 124; sharpness heights [0,1,3,4]),
-F_max(9) = 4 (ceiling 157, improving Usta's equidistant ceiling 158; sharpness [0,1,3,4]),
-F_max(10) = 5 (ceiling 195, vs. Usta's 198; sharpness [0,1,2,7,8]),
-F_max(11) = 5 (ceiling 236, vs. Usta's 239; sharpness [0,1,3,8,10]),
-F_max(12) = 5 (ceiling 281; sharpness [0,1,2,7,11]).
-Because each F_max(n) is attained, single-axis full-layer exclusion alone cannot improve past these ceilings; tighter Dec 2026 upper bounds on a(n) require multi-axis coupling and/or near-full (2n-1)-point layers (Lee, ArtificialZeng, hogaku). - KWOK Chun, Jan 2027
+Let F_max(n) be the maximum number of full (2n-point, A000755) parallel planar layers that can coexist in {0..n-1}^3 with no three collinear points in R^3. Exhaustive exclusion across all 2^n height subsets (via 87 minimal forbidden patterns) together with verified F_max(n)-layer sharpness witnesses yields:
+F_max(8) = 4 (ceiling 124; [0,1,3,4]),
+F_max(9) = 4 (ceiling 157, vs. Usta's equidistant 158; [0,1,3,4]),
+F_max(10) = 5 (ceiling 195, vs. Usta's 198; [0,1,2,7,8]),
+F_max(11) = 5 (ceiling 236, vs. Usta's 239; [0,1,3,8,10]),
+F_max(12) = 5 (ceiling 281; [0,1,2,7,11]),
+F_max(13) = 6 (ceiling 331; [0,1,3,8,10,11]).
+Because each F_max(n) is attained, single-axis full-layer exclusion alone cannot improve past these ceilings; stronger bounds require multi-axis coupling and/or near-full (2n-1)-point slice analysis. - KWOK Chun, Jan 2027
 
 --- Suggested LINKS ---
 
-KWOK Chun (Ginkos), Exact full-layer packing numbers F_max(8..12) = 4,4,5,5,5 and the single-axis exclusion barrier for A399138 (Lean 4.37.1 formalization, reference witnesses for n=6..16, and exact-integer verifiers), v1.1.0, https://github.com/ginkos-01/a399138-dual-bounds/releases/tag/v1.1.0 (Zenodo concept/v1.0.1 DOI: https://doi.org/10.5281/zenodo.25763835), 2027.
+KWOK Chun (Ginkos), First nontrivial upper bound a(13) <= 325 and exact single-axis full-layer packing numbers F_max(8..13) = 4,4,5,5,5,6 for A399138 (Lean 4.37.1 formalization, Kissat cross-audit, and exact-integer verifiers), v2.0.0, https://github.com/ginkos-01/a399138-dual-bounds/releases/tag/v2.0.0 (prior v1.0.1 Zenodo DOI: https://doi.org/10.5281/zenodo.25763835), 2027.
 
 --- Notes to OEIS Editor (Submission Comments Box) ---
 
-This note deliberately reports F_max(n) as a structural barrier theorem for single-axis full-layer exclusion, NOT as record upper or lower bounds on a(n). All tighter December 2026 bounds on a(n) (Lee, Usta, Shankar, Brian Yu, ArtificialZeng, Rasmussen, hogaku) are explicitly credited in README.md and paper/main.tex.
+This contribution reports (1) the first nontrivial upper bound a(13) <= 325 (13 below trivial 338) and (2) the exact single-axis full-layer packing numbers F_max(8..13) = 4,4,5,5,5,6 as a structural barrier theorem. Superseded upper bounds for n=8..12 and reference witnesses for n=12..16 are explicitly NOT claimed as records; all December 2026 bounds (Lee, Usta, Shankar, Brian Yu, ArtificialZeng, Rasmussen, hogaku) are credited in README.md and paper/main.tex.
 
-Verification summary (zero floating-point arithmetic; repository v1.1.0):
-1. All 73 minimized forbidden height patterns across n=8..12 are independently verified (0 compatible layer assignments, no D_4 symmetry reduction) by verify_ub_patterns.cpp, which also runs positive controls confirming each sharpness height set is feasible.
-2. verify_upper_bounds.py verifies all layer files against exact 2D cross products and D_4 orbits (A000755/A000769), pattern monotonicity, all 2^n height-subset exclusions, exact per-height z-layer occupancy of all 5 sharpness witnesses, and negative controls.
-3. Layer-set completeness for L(8)..L(10) is verified live in GitHub Actions CI by indep_enum_col_2d.cpp (column-by-column std::gcd ray-stepping with exhaustive 2D cross-product post-check); certify_2d_completeness.py is included so users with Kissat can reproduce the n=8..10 SAT UNSAT proofs from scratch (verify_upper_bounds.py reads the recorded JSON summary rather than re-running Kissat or DRAT proofs). L(11) and L(12) match indep_enum_col_2d.cpp 1-to-1 and OEIS A000755/A000769.
-4. verify_all.py checks all 11 reference witnesses n=6..16 (14,211,004 triples, 0 collinear) via stdlib Python only.
-5. lean/ (Lean 4.37.1, no Mathlib, 0 sorry, 0 sorryAx) proves Lemmas 1-2 and ub_n8..ub_n12 with pure standard axioms only, proves a8_le_124_from_L8 and a9_le_157_from_L9 conditionally on CompleteFullLayers (external), and audits every theorem in Audit.lean.
+Verification summary (zero floating-point arithmetic; repository v2.0.0):
+1. three_axis_ub.cpp exhausts all 84/84 reduced height triples for n=13 (22,470,401 matched, 10,236,104 sym-skipped, 1,006,294 valid: 371,853 pruned on x, 284,750 on y, 349,691 on z; 9,625/707,049 L_far instant; 0 unresolved; 1,054.988s; full logs in upper_bounds/three_axis_logs/) and reproduces a(9)<=153 (0.868s), a(10)<=190 (5.243s), a(11)<=231 (6.615s). Built-in --selftest (5/5) and live n=13 ablations ([80..84] --no-stab --no-lfar, [14..28] --no-lfar) pass with 0 unresolved.
+2. audit_three_axis_kissat.py (zero shared code with three_axis_ub.cpp; upper_bounds/three_axis_audit_n13.json) verifies Stab_{B_3} orders (6,4,48), naive 3D cross-product projection checks (12x3 + full 13^3 sweep, 0 mismatches), Kissat positive/negative controls, 24/24 stratified canonical n=13 triples rejected, and 4/4 distinct (0,0,0) triples explicitly entering the L_far two-branch split after proving 1 base-dead slice (1 SAT, 31 UNSAT, 9 trivial UNSAT, 4 L_far splits, 0 discrepancies, 18.94s).
+3. Layer-set completeness: L(8)..L(11) verified live in GitHub Actions CI by indep_enum_col_2d.cpp (32-byte ColMask built from exact 2D integer cross products, zero gcd, zero D_4 symmetry); L(8)..L(10) also backed by certify_2d_completeness.py (Kissat UNSAT summary in completeness_cert.json); L(12) matches 1-to-1 (109.28s); L(13) matches 1-to-1 across 4 disjoint col-0 shards (3,622 layers, 499 D_4 orbits, 0 invalid, 1,023.915s), matching A000755 and A000769.
+4. verify_ub_patterns.cpp (no D_4 symmetry) independently confirms all 87/87 forbidden patterns (n=13: 14/14, 55.10s) and 6/6 sharpness positive controls. verify_upper_bounds.py checks all 2^n subsets, exact z-layer occupancies, and negative tests. verify_all.py checks all 11 reference witnesses (14,211,004 triples, 0 collinear).
+5. lean/ (Lean 4.37.1, 0 Mathlib, 0 errors, 0 warnings, 0 sorry, 0 sorryAx) proves all 16 core, subset-covering (ub_n8..ub_n13), and three-axis reduction theorems (ThreeAxis.lean) using ONLY standard axioms [propext, Classical.choice, Quot.sound], audited in Audit.lean. Finite n=13 search remains external to Lean, cross-audited as above.
 
-AI/tool-use disclosure: Developed with AI assistance (Antigravity / Gemini coding agent) under human direction; every mathematical claim relies solely on standalone exact-integer verifiers and Lean 4 proofs. See PROVENANCE.md.
+AI/tool-use disclosure: Developed with AI assistance (Antigravity / Gemini coding agent) under human direction; every mathematical claim reduces to standalone exact-integer verifiers and Lean 4.37.1 proofs. See PROVENANCE.md.

@@ -1,9 +1,10 @@
 -- Axiom audit for all core theorems, upper bounds, end-to-end proofs, and witnesses.
--- Zero `sorryAx` allowed anywhere. Pure-kernel modules (`Defs`, `SubsetCover`) must use
--- ONLY standard Lean 4 axioms (`propext`, `Quot.sound`, `Classical.choice`).
+-- Zero `sorryAx` allowed anywhere. Pure-kernel modules (`Defs`, `SubsetCover`, `ThreeAxis`)
+-- must use ONLY standard Lean 4 axioms (`propext`, `Quot.sound`, `Classical.choice`).
 
 import A399138.Defs
 import A399138.SubsetCover
+import A399138.ThreeAxis
 import A399138.Witnesses
 import A399138.PatternsN8N9
 
@@ -16,6 +17,14 @@ import A399138.PatternsN8N9
 #print axioms A399138.ub_n10
 #print axioms A399138.ub_n11
 #print axioms A399138.ub_n12
+#print axioms A399138.ub_n13
+#print axioms A399138.b3_isometry_preserves_NoThreeInLine
+#print axioms A399138.exists_full_slices_of_gt_n_2n_minus_1
+#print axioms A399138.centrality_reduction
+#print axioms A399138.directional_capacity_bound
+#print axioms A399138.directional_reject_of_excess
+#print axioms A399138.lfar_case_split_sound
+#print axioms A399138.projection_sound_3d
 
 -- End-to-end n = 8, 9 bounds (uses native_decide for finite layer-tuple checks; ZERO sorryAx)
 #print axioms A399138.a8_le_124_from_L8
@@ -60,4 +69,7 @@ import A399138.PatternsN8N9
 #print axioms A399138.sharp12_len
 #print axioms A399138.sharp12_fullHeights
 #print axioms A399138.sharp12_valid
+#print axioms A399138.sharp13_len
+#print axioms A399138.sharp13_fullHeights
+#print axioms A399138.sharp13_valid
 #print axioms A399138.existsPat0134_n9_pos_control

@@ -1,0 +1,499 @@
+{
+  "n": 13,
+  "num_layers": 3622,
+  "kissat_binary": "/home/antigravity/no3in/bin/kissat",
+  "stab_checks": [
+    {
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "stab_order": 6,
+      "sample_triple": [
+        109,
+        2661,
+        3389
+      ],
+      "status": "PASS"
+    },
+    {
+      "center": [
+        0,
+        0,
+        6
+      ],
+      "stab_order": 4,
+      "sample_triple": [
+        836,
+        836,
+        2775
+      ],
+      "status": "PASS"
+    },
+    {
+      "center": [
+        6,
+        6,
+        6
+      ],
+      "stab_order": 48,
+      "sample_triple": [
+        69,
+        1763,
+        204
+      ],
+      "status": "PASS"
+    }
+  ],
+  "projection_triples_checked": 12,
+  "projection_full_cube_sweep": 1,
+  "projection_mismatches": 0,
+  "controls": {
+    "positive_sat_len": 25,
+    "negative_unsat": true
+  },
+  "sampled_triples": 24,
+  "rejected_triples": 24,
+  "lfar_audited_triples": 4,
+  "discrepancies": 0,
+  "stats": {
+    "kissat_sat": 1,
+    "kissat_unsat": 31,
+    "trivial_unsat": 9,
+    "lfar_splits": 4
+  },
+  "elapsed_s": 18.94,
+  "records": [
+    {
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        109,
+        2661,
+        3389
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=2>=f=2"
+    },
+    {
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        260,
+        2661,
+        3389
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=2>=f=2"
+    },
+    {
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        281,
+        2661,
+        3389
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=2>=f=2"
+    },
+    {
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        311,
+        2661,
+        3389
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=2>=f=2"
+    },
+    {
+      "center": [
+        0,
+        0,
+        1
+      ],
+      "layers": [
+        109,
+        260,
+        23
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    },
+    {
+      "center": [
+        0,
+        0,
+        1
+      ],
+      "layers": [
+        109,
+        260,
+        220
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=2>=f=2"
+    },
+    {
+      "center": [
+        0,
+        0,
+        1
+      ],
+      "layers": [
+        109,
+        260,
+        406
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    },
+    {
+      "center": [
+        0,
+        0,
+        1
+      ],
+      "layers": [
+        109,
+        2990,
+        1864
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    },
+    {
+      "center": [
+        0,
+        1,
+        1
+      ],
+      "layers": [
+        180,
+        109,
+        1395
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    },
+    {
+      "center": [
+        0,
+        1,
+        1
+      ],
+      "layers": [
+        180,
+        260,
+        301
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    },
+    {
+      "center": [
+        0,
+        1,
+        1
+      ],
+      "layers": [
+        180,
+        260,
+        1942
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    },
+    {
+      "center": [
+        0,
+        1,
+        1
+      ],
+      "layers": [
+        180,
+        281,
+        301
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    },
+    {
+      "center": [
+        1,
+        1,
+        1
+      ],
+      "layers": [
+        361,
+        1856,
+        3245
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    },
+    {
+      "center": [
+        1,
+        1,
+        1
+      ],
+      "layers": [
+        361,
+        2077,
+        1539
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    },
+    {
+      "center": [
+        1,
+        1,
+        1
+      ],
+      "layers": [
+        361,
+        2077,
+        1965
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    },
+    {
+      "center": [
+        1,
+        1,
+        1
+      ],
+      "layers": [
+        361,
+        3393,
+        3245
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    },
+    {
+      "center": [
+        2,
+        3,
+        4
+      ],
+      "layers": [
+        621,
+        26,
+        1646
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    },
+    {
+      "center": [
+        2,
+        3,
+        4
+      ],
+      "layers": [
+        1237,
+        26,
+        2812
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    },
+    {
+      "center": [
+        2,
+        3,
+        4
+      ],
+      "layers": [
+        1237,
+        1812,
+        1011
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    },
+    {
+      "center": [
+        2,
+        3,
+        4
+      ],
+      "layers": [
+        1553,
+        1321,
+        3194
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    },
+    {
+      "center": [
+        6,
+        6,
+        6
+      ],
+      "layers": [
+        69,
+        1763,
+        204
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    },
+    {
+      "center": [
+        6,
+        6,
+        6
+      ],
+      "layers": [
+        876,
+        1763,
+        3218
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    },
+    {
+      "center": [
+        6,
+        6,
+        6
+      ],
+      "layers": [
+        661,
+        661,
+        661
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    },
+    {
+      "center": [
+        6,
+        6,
+        6
+      ],
+      "layers": [
+        937,
+        937,
+        1977
+      ],
+      "rejected": true,
+      "axis": "x",
+      "reason": "base_dead=1>=f=1"
+    }
+  ],
+  "lfar_records": [
+    {
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        183,
+        557,
+        1879
+      ],
+      "axis": "y",
+      "far_cands": 1,
+      "mode": "explicit_lfar_split_after_1_base_dead",
+      "rejected": true,
+      "reason": "lfar_all_1_branches_killed_base1"
+    },
+    {
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        183,
+        557,
+        1882
+      ],
+      "axis": "y",
+      "far_cands": 1,
+      "mode": "explicit_lfar_split_after_1_base_dead",
+      "rejected": true,
+      "reason": "lfar_all_1_branches_killed_base1"
+    },
+    {
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        813,
+        1231,
+        1231
+      ],
+      "axis": "z",
+      "far_cands": 2,
+      "mode": "explicit_lfar_split_after_1_base_dead",
+      "rejected": true,
+      "reason": "lfar_all_2_branches_killed_base1"
+    },
+    {
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "layers": [
+        813,
+        3330,
+        1204
+      ],
+      "axis": "x",
+      "far_cands": 2,
+      "mode": "explicit_lfar_split_after_1_base_dead",
+      "rejected": true,
+      "reason": "lfar_all_2_branches_killed_base1"
+    }
+  ]
+}
